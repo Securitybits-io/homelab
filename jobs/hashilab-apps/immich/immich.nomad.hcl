@@ -129,9 +129,9 @@ job "immich" {
   group "machine-learning" {
 
     constraint {
-      attribute = "${meta.node_roles}"
-      value     = "backend"
-      operator  = "set_contains_any"
+      attribute = "${attr.unique.hostname}"
+      value     = "nomad-04"
+      operator  = "="
     }
 
     network {

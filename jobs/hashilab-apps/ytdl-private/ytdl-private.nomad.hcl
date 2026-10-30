@@ -1,6 +1,12 @@
 job "ytdl-private" { # In progress
   datacenters = ["*"]
   type = "batch"
+  affinity {
+    attribute = "${attr.unique.hostname}"
+    value     = "nomad-04"
+    weight    = 100
+  }
+
   periodic {
     crons = [
         "2 2 * * *"
@@ -35,7 +41,6 @@ job "ytdl-private" { # In progress
                 "--add-metadata",
                 "--write-thumbnail",
                 "--write-description",
-                "--compat-options playlist-index",
                 "--write-info-json",
                 "--embed-metadata",
                 "--embed-thumbnail"

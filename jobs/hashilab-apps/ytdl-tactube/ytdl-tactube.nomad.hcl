@@ -1,6 +1,12 @@
 job "ytdl-tactube" {
   datacenters = ["*"]
   type = "batch"
+  affinity {
+    attribute = "${attr.unique.hostname}"
+    value     = "nomad-04"
+    weight    = 100
+  }
+
   periodic {
     crons = [
         "2 1 * * *"

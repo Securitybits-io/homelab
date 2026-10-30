@@ -4,7 +4,7 @@ job "tdarr-nodes" {
   type        = "service"
 
   group "tdarr-node" {
-    count = 3
+    count = 4
 
     spread {
       attribute = "${node.unique.id}"

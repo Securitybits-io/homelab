@@ -2,5 +2,5 @@ path = "nomad/jobs/prowlarr/env"
 namespace = "default"
 
 items {
-  IMAGE_TAG = "2.5.2"
+  IMAGE_TAG = "2.6.5"
 }
