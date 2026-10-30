@@ -1,0 +1,37 @@
+breachsearch-bootstrap.nomad.hcl: PASS
+Driver configuration not validated since connection to Nomad agent couldn't be established.
+
+Job validation successful
+
+
+breachsearch-data.nomad.hcl: PASS
+Driver configuration not validated since connection to Nomad agent couldn't be established.
+
+Job validation successful
+
+
+breachsearch-filebeat.nomad.hcl: PASS
+Driver configuration not validated since connection to Nomad agent couldn't be established.
+
+Job validation successful
+
+
+breachsearch-kibana.nomad.hcl: PASS
+Driver configuration not validated since connection to Nomad agent couldn't be established.
+
+Job validation successful
+
+
+breachsearch-masters.nomad.hcl: PASS
+Driver configuration not validated since connection to Nomad agent couldn't be established.
+
+Job validation successful
+
+
+Master initial-bootstrap mode: PASS
+
+JSON configuration and representative Filebeat YAML: PASS
+
+Native curl bootstrap: all four API requests PASS; HTTP failure stops subsequent requests PASS
+
+No live Nomad agent: Docker-driver execution, QNAP mounts, Consul mesh, Traefik and actual Filebeat import/deletion remain untested.

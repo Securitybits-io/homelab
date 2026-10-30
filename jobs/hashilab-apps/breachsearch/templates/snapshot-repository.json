@@ -1,0 +1,6 @@
+{
+  "type": "fs",
+  "settings": {
+    "location": "/mnt/elasticsearch-backups"
+  }
+}

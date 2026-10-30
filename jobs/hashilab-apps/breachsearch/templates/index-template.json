@@ -1,0 +1,39 @@
+{
+  "index_patterns": [
+    "breachsearch-records-*"
+  ],
+  "priority": 200,
+  "template": {
+    "settings": {
+      "number_of_shards": 3,
+      "number_of_replicas": 0,
+      "refresh_interval": "30s"
+    },
+    "mappings": {
+      "dynamic": false,
+      "properties": {
+        "DumpName": {
+          "type": "keyword"
+        },
+        "Username": {
+          "type": "keyword"
+        },
+        "Password": {
+          "type": "keyword"
+        },
+        "Hash": {
+          "type": "keyword"
+        },
+        "Hashformat": {
+          "type": "keyword"
+        },
+        "Domain": {
+          "type": "keyword"
+        },
+        "Cracked": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

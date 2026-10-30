@@ -1,0 +1,48 @@
+url = "http://127.0.0.1:19200/_index_template/breachsearch-records"
+request = "PUT"
+header = "Content-Type: application/json"
+fail-with-body
+show-error
+silent
+retry = 10
+retry-delay = 3
+retry-connrefused
+data-binary = "@/local/index-template.json"
+
+next
+
+url = "http://127.0.0.1:19200/_snapshot/breachsearch-backups"
+request = "PUT"
+header = "Content-Type: application/json"
+fail-with-body
+show-error
+silent
+retry = 10
+retry-delay = 3
+retry-connrefused
+data-binary = "@/local/snapshot-repository.json"
+
+next
+
+url = "http://127.0.0.1:19200/_snapshot/breachsearch-backups/_verify"
+request = "POST"
+header = "Content-Type: application/json"
+fail-with-body
+show-error
+silent
+retry = 10
+retry-delay = 3
+retry-connrefused
+
+next
+
+url = "http://127.0.0.1:19200/_slm/policy/breachsearch-daily"
+request = "PUT"
+header = "Content-Type: application/json"
+fail-with-body
+show-error
+silent
+retry = 10
+retry-delay = 3
+retry-connrefused
+data-binary = "@/local/snapshot-policy.json"

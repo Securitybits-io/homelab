@@ -1,0 +1,4 @@
+server.host: "0.0.0.0"
+server.publicBaseUrl: "https://kibana.securitybits.io"
+elasticsearch.hosts: ["http://127.0.0.1:19200"]
+telemetry.enabled: false

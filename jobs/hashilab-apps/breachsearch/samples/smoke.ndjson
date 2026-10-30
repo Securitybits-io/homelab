@@ -1,0 +1,2 @@
+{"DumpName": "synthetic-smoke", "Username": "alice@example.org", "Password": "example password with spaces", "Hash": null, "Hashformat": null, "Cracked": false, "Domain": "example.org"}
+{"DumpName": "synthetic-smoke", "Username": "bob@example.org", "Password": null, "Hash": "synthetic-hash-not-real", "Hashformat": "unknown", "Cracked": false, "Domain": "example.org"}

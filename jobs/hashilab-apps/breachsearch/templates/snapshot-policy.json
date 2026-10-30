@@ -1,0 +1,16 @@
+{
+  "schedule": "0 30 2 * * ?",
+  "name": "<breachsearch-{now/d}>",
+  "repository": "breachsearch-backups",
+  "config": {
+    "indices": [
+      "breachsearch-records-*"
+    ],
+    "include_global_state": true
+  },
+  "retention": {
+    "expire_after": "14d",
+    "min_count": 2,
+    "max_count": 14
+  }
+}
