@@ -5,6 +5,7 @@ locals {
     nomad = {
         name        = "nomad"
         cpu_cores   = 2
+        cpu_type    = "qemu64"
         memory_mb   = 2048
         disk_size   = 40
         vlan_id     = 40
@@ -15,7 +16,8 @@ locals {
 
     nomad-01 = {
         name        = "nomad-01"
-        cpu_cores   = 4
+        cpu_cores   = 6
+        cpu_type    = "host"
         memory_mb   = 12288
         disk_size   = 100
         vlan_id     = 40
@@ -26,7 +28,8 @@ locals {
     
     nomad-02 = {
         name        = "nomad-02"
-        cpu_cores   = 4
+        cpu_cores   = 6
+        cpu_type    = "host"
         memory_mb   = 12288
         disk_size   = 100
         vlan_id     = 40
@@ -37,7 +40,8 @@ locals {
     
     nomad-03 = {
         name        = "nomad-03"
-        cpu_cores   = 4
+        cpu_cores   = 6
+        cpu_type    = "host"
         memory_mb   = 12288
         disk_size   = 100
         vlan_id     = 50
@@ -64,6 +68,7 @@ resource "proxmox_virtual_environment_vm" "nomad" {
 
   cpu {
     cores = each.value.cpu_cores
+    type  = each.value.cpu_type
   }
 
   memory {

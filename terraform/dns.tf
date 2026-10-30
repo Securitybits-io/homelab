@@ -21,7 +21,7 @@ resource "namecheap_domain_records" "securitybits" {
   record {
     hostname = "blog"
     type = "CNAME"
-    address = "securitybits-io.github.com"
+    address = "securitybits-io.github.io"
   }
 
   record {
