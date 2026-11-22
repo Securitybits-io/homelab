@@ -34,6 +34,14 @@ Last documentation refresh: 2026-08-19.
 | Nomad variable files | 15 |
 | Documentation files | 7 |
 
+## Homelab Diagrams
+
+Configuration snapshot from the pfSense backup and repository definitions. Dashed connections and equipment details marked unconfirmed require verification.
+
+![Homelab network overview](docs/diagram/out/homelab.png)
+
+[Compute and Nomad](docs/diagram/out/services.png) | [Branded applications](docs/diagram/out/services-apps.png) | [Hosts and VMs](docs/diagram/out/hosts-2.png) · [Sources and rebuild instructions](docs/diagram/README.md)
+
 ## Architecture
 
 ```mermaid

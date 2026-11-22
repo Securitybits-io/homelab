@@ -1,0 +1,419 @@
+{
+  "hashilab-apps": [
+    {
+      "details": {
+        "summary": "Subtitle management"
+      },
+      "category": "Media",
+      "id": "bazarr",
+      "icon": "bazarr",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/bazarr/bazarr.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Search cluster initialization"
+      },
+      "category": "Elasticsearch",
+      "id": "breachsearch-bootstrap",
+      "icon": "elasticsearch",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/breachsearch/jobs/breachsearch-bootstrap.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Search data nodes"
+      },
+      "category": "Elasticsearch",
+      "id": "breachsearch-data",
+      "icon": "elasticsearch",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/breachsearch/jobs/breachsearch-data.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Log collection for search"
+      },
+      "category": "Elasticsearch",
+      "id": "breachsearch-filebeat",
+      "icon": "elasticsearch",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/breachsearch/jobs/breachsearch-filebeat.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Search dashboards"
+      },
+      "category": "Elasticsearch",
+      "id": "breachsearch-kibana",
+      "icon": "kibana",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/breachsearch/jobs/breachsearch-kibana.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Search cluster coordination"
+      },
+      "category": "Elasticsearch",
+      "id": "breachsearch-masters",
+      "icon": "elasticsearch",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/breachsearch/jobs/breachsearch-masters.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Data analysis toolkit"
+      },
+      "category": "Tools",
+      "id": "cyberchef",
+      "icon": "cyberchef",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/cyberchef/cyberchef.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Photo database backups"
+      },
+      "category": "Photos",
+      "id": "immich-backup",
+      "icon": "immich",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/immich/immich-backup.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Photo and video library"
+      },
+      "category": "Photos",
+      "id": "immich",
+      "icon": "immich",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/immich/immich.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Developer utilities"
+      },
+      "category": "Tools",
+      "id": "it-tools",
+      "icon": "it-tools",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/it-tools/it-tools.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Text and file sharing"
+      },
+      "category": "Tools",
+      "id": "microbin",
+      "icon": "microbin",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/microbin/microbin.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Everyday browser utilities"
+      },
+      "category": "Tools",
+      "id": "omnitools",
+      "icon": "omni-tools",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/omnitools/compose.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Indexer management"
+      },
+      "category": "Media",
+      "id": "prowlarr",
+      "icon": "prowlarr",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/prowlarr/prowlarr.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Movie library automation"
+      },
+      "category": "Media",
+      "id": "radarr",
+      "icon": "radarr",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/radarr/radarr.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Usenet downloads",
+        "endpoint": "https://sabnzbd.securitybits.io",
+        "container_port": 8080,
+        "role_constraint": "backend",
+        "preferred_host": "nomad-02",
+        "replicas": 1,
+        "config": "CSI-NFS: /Securitybits.Systems/Sabnzbd (config)",
+        "downloads": "SMB: //10.0.11.241/PlexMedia/Downloads",
+        "image": "linuxserver/sabnzbd:${IMAGE_TAG}",
+        "source": "jobs/hashilab-apps/sabnzbd/compose.nomad.hcl"
+      },
+      "category": "Media",
+      "id": "sabnzbd",
+      "icon": "sabnzbd",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/sabnzbd/compose.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "TV library automation"
+      },
+      "category": "Media",
+      "id": "sonarr",
+      "icon": "sonarr",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/sonarr/sonarr.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "OSINT automation"
+      },
+      "category": "Tools",
+      "id": "spiderfoot",
+      "icon": "spiderfoot",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/spiderfoot/spiderfoot.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Plex activity and statistics"
+      },
+      "category": "Media",
+      "id": "tautulli",
+      "icon": "tautulli",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/tautulli/tautulli.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Media transcoding workers"
+      },
+      "category": "Media",
+      "id": "tdarr-nodes",
+      "icon": "tdarr",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/tdarr/tdarr-nodes.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Media transcoding management"
+      },
+      "category": "Media",
+      "id": "tdarr",
+      "icon": "tdarr",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/tdarr/tdarr.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "BitTorrent downloads"
+      },
+      "category": "Media",
+      "id": "transmission",
+      "icon": "transmission",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/transmission/transmission.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Private video downloads"
+      },
+      "category": "Media",
+      "id": "ytdl-private",
+      "icon": "youtube-dl",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/ytdl-private/ytdl-private.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Video archive downloads"
+      },
+      "category": "Media",
+      "id": "ytdl-tactube",
+      "icon": "youtube-dl",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/ytdl-tactube/ytdl-tactube.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "YouTube video downloads"
+      },
+      "category": "Media",
+      "id": "ytdl-youtube",
+      "icon": "youtube-dl",
+      "namespace": "default",
+      "source": "jobs/hashilab-apps/ytdl-youtube/ytdl-youtube.nomad.hcl"
+    }
+  ],
+  "hashilab-dev": [
+    {
+      "details": {
+        "summary": "Vault unsealing"
+      },
+      "category": "Secrets",
+      "id": "vault-unsealer",
+      "icon": "vault",
+      "namespace": "default",
+      "source": "jobs/hashilab-dev/vault-unsealer/vault-unsealer.nomad.hcl"
+    }
+  ],
+  "hashilab-services": [
+    {
+      "details": {
+        "summary": "Authentication and access"
+      },
+      "category": "Ingress & access",
+      "id": "authelia",
+      "icon": "authelia",
+      "namespace": "default",
+      "source": "jobs/hashilab-services/authelia/authelia.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "InfluxDB visualization"
+      },
+      "category": "Monitoring",
+      "id": "chronograf",
+      "icon": "chronograf",
+      "namespace": "default",
+      "source": "jobs/hashilab-services/chronograf/influxdb-chronograf.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Homelab service launcher"
+      },
+      "category": "Ingress & access",
+      "id": "dashboard",
+      "icon": "dashboard",
+      "namespace": "default",
+      "source": "jobs/hashilab-services/dashboard/dashboard.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Metrics and log dashboards"
+      },
+      "category": "Monitoring",
+      "id": "grafana",
+      "icon": "grafana",
+      "namespace": "default",
+      "source": "jobs/hashilab-services/grafana/compose.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Time-series metrics storage"
+      },
+      "category": "Monitoring",
+      "id": "influxdb-telegraf",
+      "icon": "influxdb",
+      "namespace": "default",
+      "source": "jobs/hashilab-services/influxdb/influxdb-telegraf.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Log aggregation and storage"
+      },
+      "category": "Logging",
+      "id": "loki",
+      "icon": "loki",
+      "namespace": "default",
+      "source": "jobs/hashilab-services/loki/compose.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Metrics collection and storage"
+      },
+      "category": "Monitoring",
+      "id": "prometheus",
+      "icon": "prometheus",
+      "namespace": "default",
+      "source": "jobs/hashilab-services/prometheus/compose.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Proxmox metrics exporter"
+      },
+      "category": "Logging",
+      "id": "pve-exporter",
+      "icon": "proxmox",
+      "namespace": "default",
+      "source": "jobs/hashilab-services/pve-exporter/compose.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Infrastructure metrics agent"
+      },
+      "category": "Logging",
+      "id": "telegraf",
+      "icon": "influxdb",
+      "namespace": "default",
+      "source": "jobs/hashilab-services/telegraf/compose.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Nomad host metrics agent"
+      },
+      "category": "Logging",
+      "id": "telegraf-nomad",
+      "icon": "influxdb",
+      "namespace": "default",
+      "source": "jobs/hashilab-services/telegraf-nomad/compose.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "HTTPS ingress and routing"
+      },
+      "category": "Ingress & access",
+      "id": "traefik",
+      "icon": "traefik",
+      "namespace": "default",
+      "source": "jobs/hashilab-services/traefik/traefik.nomad.hcl"
+    }
+  ],
+  "hashilab-support": [
+    {
+      "details": {
+        "summary": "Container image update alerts"
+      },
+      "category": "Storage & maintenance",
+      "id": "diun",
+      "icon": "diun",
+      "namespace": "default",
+      "source": "jobs/hashilab-support/diun/compose.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "NFS persistent volume driver"
+      },
+      "category": "Storage & maintenance",
+      "id": "csi-nfs",
+      "icon": "csi-nfs",
+      "namespace": "default",
+      "source": "jobs/hashilab-support/nfs-csi-controller/nfs-controller.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Scheduled nightly housekeeping"
+      },
+      "category": "Storage & maintenance",
+      "id": "nightly-tasks",
+      "icon": "nightly-tasks",
+      "namespace": "default",
+      "source": "jobs/hashilab-support/nightly-tasks/nightly.nomad.hcl"
+    },
+    {
+      "details": {
+        "summary": "Scheduled weekly maintenance"
+      },
+      "category": "Storage & maintenance",
+      "id": "weekly-maintenance",
+      "icon": "weekly-maintenance",
+      "namespace": "default",
+      "source": "jobs/hashilab-support/weekly-maintenance/weekly.nomad.hcl"
+    }
+  ]
+}

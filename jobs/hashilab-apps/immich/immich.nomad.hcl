@@ -4,6 +4,11 @@ job "immich" {
 
   group "server" {
     count = 1
+    
+    update {
+      healthy_deadline = "15m"
+      progress_deadline = "20m"
+    }
 
     constraint {
       attribute = "${meta.node_roles}"
@@ -186,8 +191,12 @@ job "immich" {
         MACHINE_LEARNING_MODEL_TTL       = 0 # don't unload the model cache, re-fetching slows down queries a lot
         MACHINE_LEARNING_REQUEST_THREADS = 2
         # add your models from Settings -> Machine Learning here
-        MACHINE_LEARNING_PRELOAD__CLIP   = "ViT-B-16-SigLIP-256__webli"
-        MACHINE_LEARNING_PRELOAD__FACIAL_RECOGNITION = "buffalo_l"
+        MACHINE_LEARNING_MODEL_REVISION = "v2"
+        MACHINE_LEARNING_PRELOAD__CLIP__TEXTUAL = "ViT-B-16-SigLIP-256__webli"
+        MACHINE_LEARNING_PRELOAD__CLIP__VISUAL  = "ViT-B-16-SigLIP-256__webli"
+
+        MACHINE_LEARNING_PRELOAD__FACIAL_RECOGNITION__DETECTION   = "buffalo_l"
+        MACHINE_LEARNING_PRELOAD__FACIAL_RECOGNITION__RECOGNITION = "buffalo_l"
       }
       
       template {

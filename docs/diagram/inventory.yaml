@@ -1,0 +1,553 @@
+meta:
+  title: Securitybits Homelab
+  date: '2026-11-13'
+  description: Configuration snapshot · pfSense backup + repository definitions; not
+    live discovery
+edge:
+  name: Bifrost
+  platform: pfSense
+  wan: DHCP · bce0
+  lan: bce1 · seven retained VLANs + untagged production
+equipment:
+- name: Core switch
+  detail: UnifiCore · 10.0.0.5
+  icon: unifi
+- name: Spine switch
+  detail: Unifi-Spine · 10.0.0.20
+  icon: unifi
+- name: UniFi Controller
+  detail: Raspberry Pi · 10.0.0.10
+  icon: raspberry-pi
+- name: Wi-Fi / NanoHD
+  detail: 10.0.0.15 · Core switch
+  icon: unifi
+networks:
+- key: lan
+  vlan: untagged
+  name: PHYS_Prod
+  subnet: 10.0.0.0/24
+  gateway: 10.0.0.1
+  color: '#58a6ff'
+  hosts:
+  - name: Bifrost-Management
+    address: 10.0.0.2
+    icon: pfsense
+  - name: UnifiCore
+    address: 10.0.0.5
+    icon: unifi
+  - name: UnifiController
+    address: 10.0.0.10
+    icon: raspberry-pi
+  - name: UniFi-NanoHD
+    address: 10.0.0.15
+    icon: unifi
+  - name: Unifi-Spine
+    address: 10.0.0.20
+    icon: unifi
+- key: opt1
+  vlan: '11'
+  name: MGMT_Network
+  subnet: 10.0.11.0/24
+  gateway: 10.0.11.1
+  color: '#bc8cff'
+  hosts:
+  - name: pve-node-01
+    address: 10.0.11.10
+    icon: proxmox
+  - name: nidhoggr
+    address: 10.0.11.241
+    icon: qnap
+  - name: nidhoggr-2
+    address: 10.0.11.242
+    icon: qnap
+- key: opt3
+  vlan: '22'
+  name: VLAN_HomeLan
+  subnet: 10.0.22.0/24
+  gateway: 10.0.22.1
+  color: '#f0883e'
+  hosts:
+  - name: LapTop
+    address: 10.0.22.30
+    icon: laptop
+  - name: RIGOL DS1054Z
+    address: 10.0.22.31
+    icon: oscilloscope
+  - name: Desktop
+    address: 10.0.22.40
+    icon: desktop
+  - name: Desktop
+    address: 10.0.22.41
+    icon: desktop
+  - name: iPad-Christoffer
+    address: 10.0.22.42
+    icon: tablet
+  - name: WorkTop
+    address: 10.0.22.45
+    icon: laptop
+  - name: SB-Printer-01
+    address: 10.0.22.250
+    icon: server
+- key: opt9
+  vlan: '23'
+  name: IDIoT
+  subnet: 10.0.23.0/24
+  gateway: 10.0.23.1
+  color: '#f778ba'
+  hosts: []
+- key: opt10
+  vlan: '25'
+  name: Guest
+  subnet: 10.0.25.0/24
+  gateway: 10.0.25.1
+  color: '#a5b4fc'
+  hosts: []
+- key: opt5
+  vlan: '40'
+  name: SecuritybitsPrivate
+  subnet: 10.0.40.0/24
+  gateway: 10.0.40.1
+  color: '#39c5cf'
+  hosts:
+  - name: ansible
+    address: 10.0.40.10
+    icon: ansible
+  - name: plex
+    address: 10.0.40.100
+    icon: plex
+  - name: nomad
+    address: 10.0.40.150
+    icon: nomad
+  - name: nomad-01
+    address: 10.0.40.151
+    icon: nomad
+  - name: nomad-02
+    address: 10.0.40.152
+    icon: nomad
+  - name: nomad-04
+    address: 10.0.40.153
+    icon: nomad
+  - name: consul
+    address: 10.0.40.154
+    icon: consul
+  - name: vault
+    address: 10.0.40.155
+    icon: vault
+  - name: cloud-backup
+    address: 10.0.40.250
+    icon: windows
+- key: opt6
+  vlan: '50'
+  name: SecuritybitsPublic
+  subnet: 10.0.50.0/24
+  gateway: 10.0.50.1
+  color: '#e3b341'
+  hosts:
+  - name: nomad-03
+    address: 10.0.50.10
+    icon: nomad
+- key: opt2
+  vlan: '160'
+  name: Private
+  subnet: 10.0.160.0/24
+  gateway: 10.0.160.1
+  color: '#3fb950'
+  hosts:
+  - name: private-docker-01
+    address: 10.0.160.10
+    icon: docker
+  - name: private-jumphost
+    address: 10.0.160.15
+    icon: windows
+notes:
+- All depicted physical connections confirmed by owner.
+- DHCP reservations describe configured addresses, not proof a device is online.
+- Firewall policy, WAN address, VPN credentials and port forwards are deliberately
+  excluded.
+- Nomad workloads are grouped logically; no permanent node placement is implied.
+- Owner corrections supersede the older pfSense snapshot; VM placement and named Spine/Core
+  connections supplied by owner.
+icons:
+  pfsense: pfsense
+  proxmox: proxmox
+  qnap: qnap
+  raspberry-pi: raspberry-pi
+  unifi: unifi
+  nomad: nomad
+  consul: consul
+  vault: vault
+  ansible: ansible
+  plex: plex
+  docker: docker
+  debian: debian-linux
+  windows: microsoft-windows
+  grafana: grafana
+  prometheus: prometheus
+  loki: loki
+  influxdb: influxdb
+  chronograf: chronograf
+  traefik: traefik
+  authelia: authelia
+  immich: immich
+  sonarr: sonarr
+  radarr: radarr
+  prowlarr: prowlarr
+  bazarr: bazarr
+  transmission: transmission
+  tdarr: tdarr
+  tautulli: tautulli
+  cyberchef: cyberchef
+  microbin: microbin
+  it-tools: it-tools
+  omni-tools: omni-tools
+  spiderfoot: spiderfoot
+  elasticsearch: elasticsearch
+  kibana: kibana
+  diun: diun
+  youtube-dl: youtube-dl
+  csi-nfs: builtin:storage
+  nightly-tasks: builtin:nightly
+  weekly-maintenance: builtin:maintenance
+  dashboard: builtin:dashboard
+  laptop: builtin:laptop
+  desktop: builtin:desktop
+  oscilloscope: builtin:oscilloscope
+  internet: builtin:internet
+  sabnzbd: sabnzbd
+host_icons:
+  Bifrost-Management: pfsense
+  UnifiCore: unifi
+  UnifiController: raspberry-pi
+  UniFi-NanoHD: unifi
+  Unifi-Spine: unifi
+  pve-node-01: proxmox
+  nidhoggr: qnap
+  nidhoggr-2: qnap
+  ansible: ansible
+  plex: plex
+  nomad: nomad
+  nomad-01: nomad
+  nomad-02: nomad
+  nomad-03: nomad
+  nomad-04: nomad
+  consul: consul
+  vault: vault
+  cloud-backup: windows
+  private-docker-01: docker
+  atak-docker-01: docker
+  gameservers-docker-01: docker
+  iPad-Christoffer: tablet
+  LapTop: laptop
+  Desktop: desktop
+  WorkTop: laptop
+  private-jumphost: windows
+  RIGOL DS1054Z: oscilloscope
+job_icons:
+  influxdb-telegraf: influxdb
+  telegraf: influxdb
+  telegraf-nomad: influxdb
+  immich-backup: immich
+  tdarr-nodes: tdarr
+  omnitools: omni-tools
+  pve-exporter: proxmox
+  vault-unsealer: vault
+  elasticsearch-data: elasticsearch
+  elasticsearch-master: elasticsearch
+  csi-nfs: csi-nfs
+  nightly-tasks: nightly-tasks
+  weekly-maintenance: weekly-maintenance
+  dashboard: dashboard
+  sabnzbd: sabnzbd
+compute:
+  hypervisors:
+  - pve-node-01
+  nomad_server: nomad
+  nomad_clients:
+  - nomad-01
+  - nomad-02
+  - nomad-03
+  - nomad-04
+  physical_nomad_clients:
+  - nomad-04
+  vms:
+  - ansible
+  - cloud-backup
+  - consul
+  - nomad
+  - nomad-01
+  - nomad-02
+  - nomad-03
+  - plex
+  - private-docker-01
+  - private-jumphost
+  - vault
+topology:
+  core_name: UnifiCore
+  spine_name: Unifi-Spine
+  spine_devices:
+  - WorkTop
+  - LapTop
+  - Desktop
+  - RIGOL DS1054Z
+  core_physical_hosts:
+  - nomad-04
+  physical_connections_confirmed: true
+storage:
+  name: QNAP TS-832x
+  shares:
+  - Backup
+  - Media
+  - Securitybits.Archive
+  - Securitybits.Systems
+display:
+  cloud-backup: Cloud-backup
+  pve-node-01: PVE-node-01
+  sabnzbd: SABnzbd
+job_include:
+  hashilab-dev:
+  - vault-unsealer
+workload_categories:
+  Media:
+  - plex
+  - radarr
+  - sonarr
+  - prowlarr
+  - bazarr
+  - transmission
+  - tdarr
+  - tdarr-nodes
+  - tautulli
+  - ytdl-private
+  - ytdl-youtube
+  - ytdl-tactube
+  - sabnzbd
+  Photos:
+  - immich
+  - immich-backup
+  Tools:
+  - cyberchef
+  - it-tools
+  - microbin
+  - omnitools
+  - spiderfoot
+  Logging:
+  - loki
+  - pve-exporter
+  - telegraf
+  - telegraf-nomad
+  Monitoring:
+  - grafana
+  - prometheus
+  - influxdb-telegraf
+  - chronograf
+  Ingress & access:
+  - traefik
+  - authelia
+  - dashboard
+  Storage & maintenance:
+  - csi-nfs
+  - diun
+  - nightly-tasks
+  - weekly-maintenance
+  Secrets:
+  - vault-unsealer
+  Elasticsearch:
+  - elasticsearch-data
+  - elasticsearch-master
+  - kibana
+  - breachsearch-bootstrap
+  - breachsearch-data
+  - breachsearch-filebeat
+  - breachsearch-kibana
+  - breachsearch-masters
+import_overrides:
+  excluded_vlans:
+  - '51'
+  excluded_hosts:
+  - pve-node-02
+  - nomad-dev
+  - Valkyrie
+  - private-ytdl
+  rename_hosts:
+    UniFi-Spine-Desk: Unifi-Spine
+    Labtop: LapTop
+    Worktop: WorkTop
+    DS1054Z: RIGOL DS1054Z
+job_exclude:
+- private
+host_details:
+  private-jumphost: Windows 11
+  cloud-backup: Windows 10 / Yotta cloud
+host_os:
+  pve-node-01:
+    name: Proxmox VE
+    source: Host role confirmed by owner
+  private-jumphost:
+    name: Windows 11
+    source: Owner confirmed
+  cloud-backup:
+    name: Windows 10
+    source: Owner supplied
+  ansible:
+    name: Ubuntu 22.04
+    source: Terraform
+  private-docker-01:
+    name: Ubuntu 22.04
+    source: Terraform
+  plex:
+    name: Debian 13
+    source: Terraform
+  nomad:
+    name: Debian 13
+    source: Terraform
+  nomad-01:
+    name: Debian 13
+    source: Terraform
+  nomad-02:
+    name: Debian 13
+    source: Terraform
+  nomad-03:
+    name: Debian 13
+    source: Terraform
+  consul:
+    name: Debian 13
+    source: Terraform
+  vault:
+    name: Debian 13
+    source: Terraform
+  Bifrost-Management:
+    name: iDRAC
+    source: Owner supplied
+  UnifiCore:
+    name: Ubiquiti Switch
+    source: Owner supplied
+  UnifiController:
+    name: Raspberry Pi
+    source: Owner supplied
+  UniFi-NanoHD:
+    name: Ubiquiti AP
+    source: Owner supplied
+  Unifi-Spine:
+    name: Ubiquiti Switch
+    source: Owner supplied
+  nidhoggr:
+    name: QNAP
+    source: Owner supplied
+  nidhoggr-2:
+    name: QNAP
+    source: Owner supplied
+  LapTop:
+    name: Debian 13
+    source: Owner supplied
+  RIGOL DS1054Z:
+    name: Unknown / Linux?
+    source: Owner supplied
+  Desktop:
+    name: Windows 11
+    source: Owner supplied
+  iPad-Christoffer:
+    name: iOS
+    source: Owner supplied
+  WorkTop:
+    name: Debian 13
+    source: Owner supplied
+  SB-Printer-01:
+    name: HP OfficeJet Pro 8710
+    source: Owner supplied
+  nomad-04:
+    name: Debian 13
+    source: Owner supplied
+host_badges:
+  WorkTop: debian
+  LapTop: debian
+  Desktop: windows
+job_details:
+  sabnzbd:
+    summary: Usenet downloads
+    endpoint: https://sabnzbd.securitybits.io
+    container_port: 8080
+    role_constraint: backend
+    preferred_host: nomad-02
+    replicas: 1
+    config: 'CSI-NFS: /Securitybits.Systems/Sabnzbd (config)'
+    downloads: 'SMB: //10.0.11.241/PlexMedia/Downloads'
+    image: linuxserver/sabnzbd:${IMAGE_TAG}
+    source: jobs/hashilab-apps/sabnzbd/compose.nomad.hcl
+  bazarr:
+    summary: Subtitle management
+  breachsearch-bootstrap:
+    summary: Search cluster initialization
+  breachsearch-data:
+    summary: Search data nodes
+  breachsearch-filebeat:
+    summary: Log collection for search
+  breachsearch-kibana:
+    summary: Search dashboards
+  breachsearch-masters:
+    summary: Search cluster coordination
+  cyberchef:
+    summary: Data analysis toolkit
+  immich-backup:
+    summary: Photo database backups
+  immich:
+    summary: Photo and video library
+  it-tools:
+    summary: Developer utilities
+  microbin:
+    summary: Text and file sharing
+  omnitools:
+    summary: Everyday browser utilities
+  prowlarr:
+    summary: Indexer management
+  radarr:
+    summary: Movie library automation
+  sonarr:
+    summary: TV library automation
+  spiderfoot:
+    summary: OSINT automation
+  tautulli:
+    summary: Plex activity and statistics
+  tdarr-nodes:
+    summary: Media transcoding workers
+  tdarr:
+    summary: Media transcoding management
+  transmission:
+    summary: BitTorrent downloads
+  ytdl-private:
+    summary: Private video downloads
+  ytdl-tactube:
+    summary: Video archive downloads
+  ytdl-youtube:
+    summary: YouTube video downloads
+  vault-unsealer:
+    summary: Vault unsealing
+  authelia:
+    summary: Authentication and access
+  chronograf:
+    summary: InfluxDB visualization
+  dashboard:
+    summary: Homelab service launcher
+  grafana:
+    summary: Metrics and log dashboards
+  influxdb-telegraf:
+    summary: Time-series metrics storage
+  loki:
+    summary: Log aggregation and storage
+  prometheus:
+    summary: Metrics collection and storage
+  pve-exporter:
+    summary: Proxmox metrics exporter
+  telegraf:
+    summary: Infrastructure metrics agent
+  telegraf-nomad:
+    summary: Nomad host metrics agent
+  traefik:
+    summary: HTTPS ingress and routing
+  diun:
+    summary: Container image update alerts
+  csi-nfs:
+    summary: NFS persistent volume driver
+  nightly-tasks:
+    summary: Scheduled nightly housekeeping
+  weekly-maintenance:
+    summary: Scheduled weekly maintenance

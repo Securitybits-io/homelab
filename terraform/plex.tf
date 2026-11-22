@@ -3,7 +3,7 @@ locals {
     name        = "plex"
     cpu_cores   = 4
     memory_mb   = 4096
-    disk_size   = 350
+    disk_size   = 400
     vlan_id     = 40
     mac_address = "00:50:56:ab:dd:d1"
     description = "Plex Media Server"
