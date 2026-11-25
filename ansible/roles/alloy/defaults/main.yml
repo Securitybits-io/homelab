@@ -2,9 +2,21 @@
 # roles/grafana_alloy/defaults/main.yml
 alloy_config_dir: "/etc/alloy"
 alloy_data_dir: "/var/lib/alloy"
-alloy_env: prod
-alloy_role: generic-linux
+alloy_env: "prod"
+alloy_role: "generic-linux"
+alloy_system_log_files_enabled: false
+alloy_plex_logs_enabled: false
+alloy_plex_log_dir: >-
+  /var/lib/plexmediaserver/Library/Application Support/Plex Media Server/Logs
+alloy_plex_log_files:
+  - Plex Media Server.log
+  - Plex Media Scanner.log
+  - Plex Tuner Service.log
+alloy_nomad_alloc_log_tasks:
+  - backup
+  - maintenance
+  - runner
 
 # Default Loki endpoint.
 # This is the push API endpoint for Loki.
-loki_endpoint: "https://loki.securitybits.io/loki/api/v1/push"
+alloy_loki_endpoint: "https://loki.securitybits.io/loki/api/v1/push"

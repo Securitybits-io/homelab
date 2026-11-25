@@ -43,6 +43,14 @@ ui {
 
 plugin "docker" {
   config {
+    extra_labels = [
+      "job_name",
+      "job_id",
+      "task_group_name",
+      "task_name",
+      "namespace",
+      "node_name",
+    ]
     volumes {
       enabled = true
     }

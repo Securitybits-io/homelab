@@ -1,3 +1,5 @@
+alloy_role: "nomad-client"
+
 mounts:
   - name: docker-backup
     src: //10.0.11.241/Securitybits.Systems

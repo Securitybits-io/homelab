@@ -1,127 +1,129 @@
-// Send logs to Loki
+// Send logs to Loki.
 loki.write "default" {
+  external_labels = {
+    environment = {{ alloy_env | to_json }},
+    instance    = constants.hostname,
+    role        = {{ alloy_role | to_json }},
+  }
+
   endpoint {
-    url = "{{ loki_endpoint }}"
+    url = {{ alloy_loki_endpoint | to_json }}
   }
 }
 
-
-// Collect logs from systemd journal for node_exporter integration
-loki.source.journal "logs_integrations_integrations_node_exporter_journal_scrape" {
-  // Only collect logs from the last 24 hours
-  max_age       = "24h0m0s"
-
-  // Apply relabeling rules to the logs
-  relabel_rules = discovery.relabel.logs_integrations_integrations_node_exporter_journal_scrape.rules
-
-  // Send logs to the local Loki instance
+// Collect systemd journal logs from every managed host.
+loki.source.journal "system" {
+  max_age = "24h0m0s"
+  labels = {
+    source = "journal",
+  }
+  relabel_rules = discovery.relabel.journal.rules
   forward_to    = [loki.write.default.receiver]
 }
 
-
-local.file_match "logs_integrations_integrations_node_exporter_direct_scrape" {
-  path_targets = [{
-    // Target localhost for log collection
-    __address__ = "localhost",
-
-    // Collect standard system logs
-    __path__    = "/var/log/{syslog,messages,*.log}",
-
-    // Add instance label with hostname
-    instance    = constants.hostname,
-
-    // Add job label for logs
-    job         = "integrations/node_exporter",
-  }]
-}
-
-// Define relabeling rules for systemd journal logs
-discovery.relabel "logs_integrations_integrations_node_exporter_journal_scrape" {
+discovery.relabel "journal" {
   targets = []
 
   rule {
-    // Extract systemd unit information into a label
     source_labels = ["__journal__systemd_unit"]
     target_label  = "unit"
   }
 
   rule {
-    // Extract boot ID information into a label
     source_labels = ["__journal__boot_id"]
     target_label  = "boot_id"
   }
 
   rule {
-    // Extract transport information into a label
     source_labels = ["__journal__transport"]
     target_label  = "transport"
   }
 
   rule {
-    // Extract log priority into a level label
     source_labels = ["__journal_priority_keyword"]
     target_label  = "level"
   }
 }
 
-
-// Collect logs from files for node_exporter
-loki.source.file "logs_integrations_integrations_node_exporter_direct_scrape" {
-  // Use targets defined in local.file_match
-  targets    = local.file_match.logs_integrations_integrations_node_exporter_direct_scrape.targets
-
-  // Send logs to the local Loki instance
-  forward_to = [loki.write.default.receiver]
+{% if alloy_system_log_files_enabled %}
+// Optional fallback for hosts whose application logs are not in journald.
+local.file_match "system_files" {
+  path_targets = [{
+    __address__ = "localhost",
+    __path__    = "/var/log/{syslog,messages,*.log}",
+    job         = "system_files",
+    source      = "system_file",
+  }]
 }
 
-{% if 'nomad_clients' in group_names %}
-// Fetch Nomad alloc
-local.file_match "logs_integrations_integrations_alloc_exporter_direct_scrape" {
-  path_targets = [
-    {
-      __address__       = "localhost",
-      __path__          = "/opt/nomad/data/alloc/*/alloc/logs/*.stdout.*", 
-      __path_exclude__  = "/opt/nomad/data/alloc/**/*.fifo",
-      instance          = constants.hostname,
-      stream            = "stdout",
-      job               = "integrations/alloc_exporter",
+loki.source.file "system_files" {
+  targets    = local.file_match.system_files.targets
+  forward_to = [loki.write.default.receiver]
+}
+{% endif %}
 
+{% if 'nomad_clients' in group_names and alloy_nomad_alloc_log_tasks | length > 0 %}
+// Keep allocation-file ingestion only for exec/raw_exec tasks. Docker tasks are
+// collected through loki.source.docker to avoid duplicate entries.
+local.file_match "nomad_alloc" {
+  path_targets = [
+{% for task_name in alloy_nomad_alloc_log_tasks %}
+    {
+      __address__ = "localhost",
+      __path__    = {{ ("/opt/nomad/data/alloc/*/alloc/logs/" ~ task_name ~ ".stdout.*") | to_json }},
+      job         = "nomad_alloc",
+      nomad_task  = {{ task_name | to_json }},
+      source      = "nomad_alloc",
+      stream      = "stdout",
     },
     {
-      __address__       = "localhost",
-      __path__          = "/opt/nomad/data/alloc/*/alloc/logs/*.stderr.*", 
-      __path_exclude__  = "/opt/nomad/data/alloc/**/*.fifo",
-      instance          = constants.hostname,
-      stream            = "stderr",
-      job               = "integrations/alloc_exporter",
+      __address__ = "localhost",
+      __path__    = {{ ("/opt/nomad/data/alloc/*/alloc/logs/" ~ task_name ~ ".stderr.*") | to_json }},
+      job         = "nomad_alloc",
+      nomad_task  = {{ task_name | to_json }},
+      source      = "nomad_alloc",
+      stream      = "stderr",
     },
+{% endfor %}
   ]
 }
 
-loki.source.file "logs_integrations_integrations_alloc_exporter_direct_scrape" {
-  targets   = local.file_match.logs_integrations_integrations_alloc_exporter_direct_scrape.targets
+loki.source.file "nomad_alloc" {
+  targets    = local.file_match.nomad_alloc.targets
+  forward_to = [loki.write.default.receiver]
+}
+{% endif %}
+
+{% if alloy_plex_logs_enabled %}
+// Plex writes its detailed operational logs outside /var/log.
+local.file_match "plex" {
+  path_targets = [
+{% for log_name in alloy_plex_log_files %}
+    {
+      __address__ = "localhost",
+      __path__    = {{ (alloy_plex_log_dir ~ "/" ~ log_name) | to_json }},
+      job         = "plex",
+      service     = "plex",
+      source      = "plex_file",
+    },
+{% endfor %}
+  ]
+}
+
+loki.source.file "plex" {
+  targets    = local.file_match.plex.targets
   forward_to = [loki.write.default.receiver]
 }
 {% endif %}
 
 {% if 'docker_hosts' in group_names or 'nomad_clients' in group_names %}
-// Discover Docker containers and extract metadata.
 discovery.docker "linux" {
   host = "unix:///var/run/docker.sock"
 }
 
-// Define a relabeling rule to create a service name from the container name.
-discovery.relabel "logs_integrations_docker" {
+discovery.relabel "docker" {
   targets = []
-  {% if 'docker_hosts' in group_names %}
-  rule {
-      source_labels = ["__meta_docker_container_name"]
-      regex = "/(.*)"
-      target_label = "container_name"
-  }
-  {% endif %}
-  {% if 'nomad_clients' in group_names %}
-  // 1) Strip leading slash from docker's container name
+
   rule {
     source_labels = ["__meta_docker_container_name"]
     regex         = "/(.*)"
@@ -129,33 +131,106 @@ discovery.relabel "logs_integrations_docker" {
     replacement   = "$1"
   }
 
-  // 2) If the name ends with "-<UUID>", drop that suffix
-  //    Matches 8-4-4-4-12 hex UUID at the very end of the string.
+{% if 'nomad_clients' in group_names %}
   rule {
     source_labels = ["container_name"]
-    regex         = "^(.*)-([0-9A-Fa-f]{8}(?:-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12})$"
+    regex         = "^(.*)-[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"
     target_label  = "container_name"
     replacement   = "$1"
   }
-  {% endif %}
-  
+
   rule {
-    target_label = "instance"
-    replacement  = constants.hostname
+    source_labels = ["__meta_docker_container_label_com_hashicorp_nomad_job_name"]
+    target_label  = "nomad_job"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_hashicorp_nomad_job_id"]
+    target_label  = "nomad_job_id"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_hashicorp_nomad_task_group_name"]
+    target_label  = "nomad_group"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_hashicorp_nomad_task_name"]
+    target_label  = "nomad_task"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_hashicorp_nomad_namespace"]
+    target_label  = "nomad_namespace"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_hashicorp_nomad_node_name"]
+    target_label  = "nomad_node"
+  }
+{% endif %}
+
+  rule {
+    source_labels = ["container_name"]
+    target_label  = "service"
   }
 
   rule {
     target_label = "job"
-    replacement  = "integrations/docker"
+    replacement  = "docker"
   }
 }
 
-// Configure a loki.source.docker component to collect logs from Docker containers.
-loki.source.docker "default" {
-  host       = "unix:///var/run/docker.sock"
-  targets    = discovery.docker.linux.targets
-  relabel_rules = discovery.relabel.logs_integrations_docker.rules
+// Parse the structured logs enabled for ingress and authentication.
+loki.process "docker" {
+  stage.match {
+    selector = "{nomad_job=\"traefik\"}"
+
+    stage.json {
+      expressions = {
+        http_method   = "RequestMethod",
+        http_status   = "DownstreamStatus",
+        level         = "level",
+        proxy_router  = "RouterName",
+        proxy_service = "ServiceName",
+      }
+    }
+
+    stage.labels {
+      values = {
+        http_method   = "",
+        http_status   = "",
+        level         = "",
+        proxy_router  = "",
+        proxy_service = "",
+      }
+    }
+  }
+
+  stage.match {
+    selector = "{nomad_job=\"authelia\"}"
+
+    stage.json {
+      expressions = {
+        level = "level",
+      }
+    }
+
+    stage.labels {
+      values = {
+        level = "",
+      }
+    }
+  }
+
   forward_to = [loki.write.default.receiver]
 }
 
+loki.source.docker "default" {
+  host          = "unix:///var/run/docker.sock"
+  targets       = discovery.docker.linux.targets
+  labels        = { source = "docker" }
+  relabel_rules = discovery.relabel.docker.rules
+  forward_to    = [loki.process.docker.receiver]
+}
 {% endif %}

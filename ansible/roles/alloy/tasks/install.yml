@@ -8,7 +8,7 @@
     update_cache: true
   tags:
     - install-alloy
-    
+
 - name: Ensure apt keyrings directory exists
   ansible.builtin.file:
     path: /etc/apt/keyrings
@@ -55,7 +55,7 @@
 - name: Update apt cache and install alloy
   ansible.builtin.apt:
     name: alloy
-    update_cache: yes
+    update_cache: true
     state: present
   notify: Restart alloy
   tags:

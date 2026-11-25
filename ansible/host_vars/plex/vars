@@ -1,3 +1,6 @@
+alloy_role: "plex"
+alloy_plex_logs_enabled: true
+
 mounts:
   - name: plexbackup
     src: //10.0.11.241/Securitybits.Systems/PlexBackup

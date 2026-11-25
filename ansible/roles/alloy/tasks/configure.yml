@@ -4,10 +4,11 @@
 - name: Create alloy user
   ansible.builtin.user:
     name: alloy
-    system: yes
+    state: present
+    system: true
     shell: /bin/false
-    create_home: no
-  tags: 
+    create_home: false
+  tags:
     - install-alloy
 
 - name: Add alloy to docker group
@@ -15,8 +16,9 @@
     name: alloy
     state: present
     groups: docker
-    append: yes
-  tags: 
+    append: true
+  notify: Restart alloy
+  tags:
     - install-alloy
   when: "'docker_hosts' in group_names or 'nomad_clients' in group_names"
 
@@ -30,9 +32,8 @@
   loop:
     - "{{ alloy_config_dir }}"
     - "{{ alloy_data_dir }}"
-  tags: 
+  tags:
     - install-alloy
-    
 
 - name: Template Alloy configuration file
   ansible.builtin.template:
@@ -41,19 +42,18 @@
     owner: alloy
     group: alloy
     mode: '0640'
+    validate: /usr/bin/alloy validate %s
   notify: Restart alloy
-  tags: 
+  tags:
     - install-alloy
     - configure
-    
 
 - name: Ensure alloy service is enabled and started
   ansible.builtin.systemd:
     name: alloy
     state: started
-    enabled: yes
-    daemon_reload: yes
-  tags: 
+    enabled: true
+    daemon_reload: true
+  tags:
     - install-alloy
     - configure
-    

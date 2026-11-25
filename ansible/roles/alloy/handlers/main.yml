@@ -1,5 +1,5 @@
 ---
-  - name: Restart alloy
-    ansible.builtin.systemd:
-      name: alloy
-      state: restarted
+- name: Restart alloy
+  ansible.builtin.systemd:
+    name: alloy
+    state: restarted

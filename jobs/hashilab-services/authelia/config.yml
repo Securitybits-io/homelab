@@ -4,7 +4,8 @@ server:
   address: 'tcp4://:9091'
 
 log:
-  level: debug
+  level: info
+  format: json
   keep_stdout: true
 
 identity_validation:
