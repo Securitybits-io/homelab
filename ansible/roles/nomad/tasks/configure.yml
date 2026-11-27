@@ -1,18 +1,58 @@
 ---
-- name: Add Nomad Server Configuration File
-  template:
-    src: "files/nomad.hcl.j2"
-    dest: "/etc/nomad.d/nomad.hcl"
-    owner: nomad
+- name: Check configured Nomad host volume paths
+  ansible.builtin.stat:
+    path: "{{ item.path }}"
+  loop: "{{ nomad_host_volumes }}"
+  loop_control:
+    label: "{{ item.name }} ({{ item.path }})"
+  register: nomad_host_volume_stats
+  when: nomad_type == 'client'
   tags:
     - install-nomad
     - configure
 
-- name: Restart Nomad
-  ansible.builtin.service:
-    name: nomad
-    state: restarted
+- name: Verify configured Nomad host volume paths
+  ansible.builtin.assert:
+    that:
+      - item.stat.exists
+      - item.stat.isdir
+    fail_msg: >-
+      Nomad host volume {{ item.item.name }} requires an existing directory at
+      {{ item.item.path }}. Mount or create the intended storage before starting Nomad.
+  loop: "{{ nomad_host_volume_stats.results | default([]) }}"
+  loop_control:
+    label: "{{ item.item.name | default('unknown') }}"
+  when:
+    - nomad_type == 'client'
+    - not (item.skipped | default(false))
   tags:
     - install-nomad
     - configure
-    - restart
+
+- name: Add Nomad configuration file
+  ansible.builtin.template:
+    src: "files/nomad.hcl.j2"
+    dest: "/etc/nomad.d/nomad.hcl"
+    owner: nomad
+    group: nomad
+    mode: '0640'
+    validate: /usr/bin/nomad config validate %s
+  notify: Restart Nomad
+  tags:
+    - install-nomad
+    - configure
+
+- name: Apply Nomad configuration changes
+  ansible.builtin.meta: flush_handlers
+  tags:
+    - install-nomad
+    - configure
+
+- name: Ensure Nomad is enabled and started
+  ansible.builtin.service:
+    name: nomad
+    enabled: true
+    state: started
+  tags:
+    - install-nomad
+    - configure

@@ -1,3 +1,8 @@
 node_metadata:
     - node_class: "private"
     - node_roles: "backend,compute"
+
+nomad_host_volumes:
+  - name: elasticsearch-data
+    path: /mnt/elasticsearch
+    read_only: false

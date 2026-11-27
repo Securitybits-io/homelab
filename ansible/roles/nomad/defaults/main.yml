@@ -18,6 +18,11 @@ nomad_cni_bin_dir: /opt/cni/bin
 nomad_cni_config_dir: /opt/cni/config
 nomad_cni_archive_dir: /tmp
 
+# Host volumes are opt-in per client. Their paths must already exist so a
+# missing or unmounted data filesystem cannot be silently replaced by a local
+# directory.
+nomad_host_volumes: []
+
 nomad_cni_plugin_arch_map:
   x86_64: amd64
   amd64: amd64
