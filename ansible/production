@@ -3,7 +3,7 @@
 ansible
 plex
 private-docker-01
-noamd
+nomad
 nomad-01
 nomad-02
 nomad-03
