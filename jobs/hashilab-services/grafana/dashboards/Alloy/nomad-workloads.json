@@ -65,7 +65,7 @@
       },
       "targets": [
         {
-          "expr": "sum(rate({environment=~\"$environment\",source=\"docker\",nomad_namespace=~\"$namespace\",nomad_job=~\"$job\",nomad_node=~\"$node\",nomad_task=~\"$task\"}[$__auto]))",
+          "expr": "sum(rate({environment=~\"$environment\",source=\"docker\",nomad_namespace=~\"$namespace\",nomad_job=~\"$job\",nomad_node=~\"$node\",nomad_task=~\"$task\"}[$__auto])) or vector(0)",
           "queryType": "range",
           "refId": "A"
         }
@@ -127,8 +127,8 @@
       },
       "targets": [
         {
-          "expr": "sum(rate({environment=~\"$environment\",source=\"docker\",nomad_namespace=~\"$namespace\",nomad_job=~\"$job\",nomad_node=~\"$node\",nomad_task=~\"$task\"} |~ \"$error_pattern\" [$__auto]))",
-          "queryType": "range",
+          "expr": "sum(rate({environment=~\"$environment\",source=\"docker\",nomad_namespace=~\"$namespace\",nomad_job=~\"$job\",nomad_node=~\"$node\",nomad_task=~\"$task\"} |~ \"$error_pattern\" [5m])) or vector(0)",
+          "queryType": "instant",
           "refId": "A"
         }
       ],
@@ -185,7 +185,7 @@
       },
       "targets": [
         {
-          "expr": "count(sum by (nomad_job) (count_over_time({environment=~\"$environment\",source=\"docker\",nomad_namespace=~\"$namespace\",nomad_job=~\"$job\",nomad_node=~\"$node\",nomad_task=~\"$task\"}[$__range])))",
+          "expr": "count(sum by (nomad_job) (count_over_time({environment=~\"$environment\",source=\"docker\",nomad_namespace=~\"$namespace\",nomad_job=~\"$job\",nomad_node=~\"$node\",nomad_task=~\"$task\"}[$__range]))) or vector(0)",
           "queryType": "instant",
           "refId": "A"
         }
@@ -243,7 +243,7 @@
       },
       "targets": [
         {
-          "expr": "count(sum by (nomad_node) (count_over_time({environment=~\"$environment\",source=\"docker\",nomad_namespace=~\"$namespace\",nomad_job=~\"$job\",nomad_node=~\"$node\",nomad_task=~\"$task\"}[$__range])))",
+          "expr": "count(sum by (nomad_node) (count_over_time({environment=~\"$environment\",source=\"docker\",nomad_namespace=~\"$namespace\",nomad_job=~\"$job\",nomad_node=~\"$node\",nomad_task=~\"$task\"}[$__range]))) or vector(0)",
           "queryType": "instant",
           "refId": "A"
         }
@@ -504,7 +504,7 @@
       "type": "logs"
     }
   ],
-  "refresh": "30s",
+  "refresh": "5m",
   "schemaVersion": 42,
   "tags": [
     "alloy",
@@ -662,13 +662,13 @@
     ]
   },
   "time": {
-    "from": "now-6h",
+    "from": "now-1h",
     "to": "now"
   },
   "timepicker": {},
   "timezone": "browser",
   "title": "Nomad Workload Logs",
   "uid": "homelab-nomad-logs",
-  "version": 1,
+  "version": 2,
   "weekStart": "monday"
 }

@@ -66,7 +66,7 @@
       },
       "targets": [
         {
-          "expr": "sum(count_over_time({environment=~\"$environment\",role=~\"$role\",instance=~\"$instance\",source=~\"$source\"}[$__range]))",
+          "expr": "sum(count_over_time({environment=~\"$environment\",role=~\"$role\",instance=~\"$instance\",source=~\"$source\"}[$__range])) or vector(0)",
           "queryType": "instant",
           "refId": "A"
         }
@@ -128,7 +128,7 @@
       },
       "targets": [
         {
-          "expr": "sum(count_over_time({environment=~\"$environment\",role=~\"$role\",instance=~\"$instance\",source=~\"$source\"} |~ \"$error_pattern\" [$__range]))",
+          "expr": "sum(count_over_time({environment=~\"$environment\",role=~\"$role\",instance=~\"$instance\",source=~\"$source\",level=~\"error|critical|alert|emerg\"}[$__range])) or vector(0)",
           "queryType": "instant",
           "refId": "A"
         }
@@ -186,7 +186,7 @@
       },
       "targets": [
         {
-          "expr": "count(sum by (instance) (count_over_time({environment=~\"$environment\",role=~\"$role\",instance=~\"$instance\",source=~\"$source\"}[$__range])))",
+          "expr": "count(sum by (instance) (count_over_time({environment=~\"$environment\",role=~\"$role\",instance=~\"$instance\",source=~\"$source\"}[$__range]))) or vector(0)",
           "queryType": "instant",
           "refId": "A"
         }
@@ -244,7 +244,7 @@
       },
       "targets": [
         {
-          "expr": "count(sum by (nomad_job) (count_over_time({environment=~\"$environment\",role=~\"$role\",instance=~\"$instance\",source=\"docker\",nomad_job=~\".+\"}[$__range])))",
+          "expr": "count(sum by (nomad_job) (count_over_time({environment=~\"$environment\",role=~\"$role\",instance=~\"$instance\",source=\"docker\",nomad_job=~\".+\"}[$__range]))) or vector(0)",
           "queryType": "instant",
           "refId": "A"
         }
@@ -355,7 +355,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (instance) (rate({environment=~\"$environment\",role=~\"$role\",instance=~\"$instance\",source=~\"$source\"} |~ \"$error_pattern\" [$__auto]))",
+          "expr": "sum by (instance) (rate({environment=~\"$environment\",role=~\"$role\",instance=~\"$instance\",source=~\"$source\",level=~\"error|critical|alert|emerg\"}[$__auto]))",
           "queryType": "range",
           "refId": "A"
         }
@@ -555,7 +555,7 @@
       },
       "targets": [
         {
-          "expr": "{environment=~\"$environment\",role=~\"$role\",instance=~\"$instance\",source=~\"$source\"} |~ \"$error_pattern\"",
+          "expr": "{environment=~\"$environment\",role=~\"$role\",instance=~\"$instance\",source=~\"$source\",level=~\"error|critical|alert|emerg\"}",
           "queryType": "range",
           "refId": "A"
         }
@@ -602,7 +602,7 @@
     }
   ],
   "preload": false,
-  "refresh": "30s",
+  "refresh": "5m",
   "schemaVersion": 42,
   "tags": [
     "alloy",
@@ -705,23 +705,6 @@
       },
       {
         "current": {
-          "text": "(?i)(error|fatal|panic|failed|denied)",
-          "value": "(?i)(error|fatal|panic|failed|denied)"
-        },
-        "label": "Error pattern",
-        "name": "error_pattern",
-        "options": [
-          {
-            "selected": true,
-            "text": "(?i)(error|fatal|panic|failed|denied)",
-            "value": "(?i)(error|fatal|panic|failed|denied)"
-          }
-        ],
-        "query": "(?i)(error|fatal|panic|failed|denied)",
-        "type": "textbox"
-      },
-      {
-        "current": {
           "text": ".*",
           "value": ".*"
         },
@@ -740,13 +723,13 @@
     ]
   },
   "time": {
-    "from": "now-6h",
+    "from": "now-1h",
     "to": "now"
   },
   "timepicker": {},
   "timezone": "browser",
   "title": "Homelab Logs Overview",
   "uid": "homelab-alloy-fleet",
-  "version": 1,
+  "version": 2,
   "weekStart": "monday"
 }

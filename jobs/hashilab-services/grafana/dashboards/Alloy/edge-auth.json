@@ -65,7 +65,7 @@
       },
       "targets": [
         {
-          "expr": "sum(count_over_time({environment=~\"$environment\",nomad_job=\"traefik\",proxy_router=~\"$router\",proxy_service=~\"$proxy_service\",http_method=~\"$method\",http_status=~\"$status\"}[$__range]))",
+          "expr": "sum(count_over_time({environment=~\"$environment\",nomad_job=\"traefik\",proxy_router=~\"$router\",proxy_service=~\"$proxy_service\",http_method=~\"$method\",http_status=~\"$status\"}[$__range])) or vector(0)",
           "queryType": "instant",
           "refId": "A"
         }
@@ -123,7 +123,7 @@
       },
       "targets": [
         {
-          "expr": "sum(count_over_time({environment=~\"$environment\",nomad_job=\"traefik\",proxy_router=~\"$router\",proxy_service=~\"$proxy_service\",http_method=~\"$method\",http_status=~\"4..\"}[$__range]))",
+          "expr": "sum(count_over_time({environment=~\"$environment\",nomad_job=\"traefik\",proxy_router=~\"$router\",proxy_service=~\"$proxy_service\",http_method=~\"$method\",http_status=~\"4..\"}[$__range])) or vector(0)",
           "queryType": "instant",
           "refId": "A"
         }
@@ -181,7 +181,7 @@
       },
       "targets": [
         {
-          "expr": "sum(count_over_time({environment=~\"$environment\",nomad_job=\"traefik\",proxy_router=~\"$router\",proxy_service=~\"$proxy_service\",http_method=~\"$method\",http_status=~\"5..\"}[$__range]))",
+          "expr": "sum(count_over_time({environment=~\"$environment\",nomad_job=\"traefik\",proxy_router=~\"$router\",proxy_service=~\"$proxy_service\",http_method=~\"$method\",http_status=~\"5..\"}[$__range])) or vector(0)",
           "queryType": "instant",
           "refId": "A"
         }
@@ -243,7 +243,7 @@
       },
       "targets": [
         {
-          "expr": "sum(count_over_time({environment=~\"$environment\",nomad_job=\"authelia\"} |~ \"(?i)(warn|error|denied|unauthorized|forbidden|failed)\" [$__range]))",
+          "expr": "sum(count_over_time({environment=~\"$environment\",nomad_job=\"authelia\",level=~\"warn|warning|error\"}[$__range])) or vector(0)",
           "queryType": "instant",
           "refId": "A"
         }
@@ -535,7 +535,7 @@
       },
       "targets": [
         {
-          "expr": "{environment=~\"$environment\",nomad_job=\"authelia\"} |~ \"$auth_filter\"",
+          "expr": "{environment=~\"$environment\",nomad_job=\"authelia\",level=~\"warn|warning|error\"} |~ \"$auth_filter\"",
           "queryType": "range",
           "refId": "A"
         }
@@ -544,7 +544,7 @@
       "type": "logs"
     }
   ],
-  "refresh": "30s",
+  "refresh": "5m",
   "schemaVersion": 42,
   "tags": [
     "alloy",
@@ -686,13 +686,13 @@
     ]
   },
   "time": {
-    "from": "now-6h",
+    "from": "now-1h",
     "to": "now"
   },
   "timepicker": {},
   "timezone": "browser",
   "title": "Edge and Authentication",
   "uid": "homelab-edge-auth",
-  "version": 1,
+  "version": 2,
   "weekStart": "monday"
 }
