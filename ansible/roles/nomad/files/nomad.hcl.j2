@@ -21,16 +21,17 @@ client {
   servers = ["nomad"]
   cni_path = "{{ nomad_cni_bin_dir }}"
   cni_config_dir = "{{ nomad_cni_config_dir }}"
-  
-  {% if node_metadata is defined %}
+
   meta {
+    "docker_gid" = "{{ ansible_facts.getent_group.docker[1] }}"
+{% if node_metadata is defined %}
 {% for metadata in node_metadata %}
   {% for key, value in metadata.items() %}
     "{{ key }}" = "{{ value }}"
   {% endfor %}
 {% endfor %}
+{% endif %}
   }
-  {% endif %}
 {% for volume in nomad_host_volumes %}
   host_volume "{{ volume.name }}" {
     path      = "{{ volume.path }}"

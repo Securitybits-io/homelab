@@ -1,4 +1,13 @@
 ---
+- name: Gather Docker group information for Nomad clients
+  ansible.builtin.getent:
+    database: group
+    key: docker
+  when: nomad_type == 'client'
+  tags:
+    - install-nomad
+    - configure
+
 - name: Check configured Nomad host volume paths
   ansible.builtin.stat:
     path: "{{ item.path }}"

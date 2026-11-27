@@ -1,6 +1,6 @@
 job "telegraf-nomad" {
   datacenters = ["*"]
-  type = "system"
+  type        = "system"
 
   group "telegraf" {
 
@@ -9,7 +9,7 @@ job "telegraf-nomad" {
       operator  = "!="
       value     = "dev"
     }
-    
+
     network {
       mode = "host"
     }
@@ -21,17 +21,17 @@ job "telegraf-nomad" {
 
     task "telegraf" {
       driver = "docker"
+      user   = "telegraf"
 
       config {
-        image = "telegraf:${IMAGE_TAG}"
+        image              = "telegraf:${IMAGE_TAG}"
         image_pull_timeout = "10m"
-        user = "root"
+        group_add          = ["${meta.docker_gid}"]
 
         volumes = [
           "local/telegraf.conf:/etc/telegraf/telegraf.conf:ro",
         ]
 
-        cap_add = ["SYS_ADMIN"]
         mount {
           type   = "bind"
           source = "/var/run/docker.sock"
@@ -52,8 +52,8 @@ job "telegraf-nomad" {
       template {
         destination = "local/telegraf.conf"
         #change_mode = "restart"
-        change_mode = "signal"
-  			change_signal = "SIGHUP"
+        change_mode   = "signal"
+        change_signal = "SIGHUP"
         wait {
           min = "15s"
           max = "2m"
