@@ -5,6 +5,14 @@ job "pve-exporter" {
   group "monitoring" {
     count = 1
 
+    constraint {
+      attribute = "${meta.node_roles}"
+      value     = "backend"
+      operator  = "set_contains_any"
+    }
+
+
+
     network {
       port "http" {
         static = 9221

@@ -42,8 +42,8 @@ job "grafana" {
       driver = "docker"
 
       config {
-        image = "grafana/grafana:${IMAGE_TAG}"
-        ports = ["http"]
+        image              = "grafana/grafana:${IMAGE_TAG}"
+        ports              = ["http"]
         image_pull_timeout = "15m"
 
 
@@ -52,14 +52,14 @@ job "grafana" {
           target = "/var/lib/grafana"
           source = "grafana-data"
         }
-        
+
         volumes = [
           "local/provisioning:/etc/grafana/provisioning",
         ]
       }
 
       template {
-        data = <<EOH
+        data        = <<EOH
         {{ with nomadVar "nomad/jobs/grafana/env" }}
           IMAGE_TAG={{ .IMAGE_TAG }}
         {{ end }}
@@ -70,7 +70,7 @@ job "grafana" {
 
       # This template fetches secrets and sets Grafana's main configuration
       template {
-        data = <<EOH
+        data        = <<EOH
         {{ with nomadVar "nomad/jobs/grafana/secrets" }}
           GF_SECURITY_ADMIN_USER={{ .admin_user }}
           GF_SECURITY_ADMIN_PASSWORD={{ .admin_password }}
@@ -88,7 +88,7 @@ job "grafana" {
 
       template {
         destination = "local/provisioning/datasources/influxdb.yml"
-        data = <<EOF
+        data        = <<EOF
           apiVersion: 1
           datasources:
             - name: InfluxDB - Telegraf
@@ -107,7 +107,7 @@ job "grafana" {
       # This template automatically provisions the Loki data source
       template {
         destination = "local/provisioning/datasources/loki.yml"
-        data = <<EOF
+        data        = <<EOF
           apiVersion: 1
           datasources:
             - name: Loki
@@ -119,7 +119,7 @@ job "grafana" {
 
       template {
         destination = "local/provisioning/datasources/prometheus.yml"
-        data = <<EOF
+        data        = <<EOF
           apiVersion: 1
           datasources:
             - name: Prometheus
@@ -129,8 +129,43 @@ job "grafana" {
           EOF
       }
 
+      template {
+        destination = "local/provisioning/dashboards/alloy.yml"
+        data        = <<EOF
+          apiVersion: 1
+          providers:
+            - name: Alloy and Loki
+              orgId: 1
+              folder: Observability
+              type: file
+              disableDeletion: false
+              allowUiUpdates: true
+              updateIntervalSeconds: 30
+              options:
+                path: /etc/grafana/provisioning/dashboards/alloy
+          EOF
+      }
+
+      template {
+        destination = "local/provisioning/dashboards/alloy/fleet-logs.json"
+        data        = file("./dashboards/Alloy/fleet-logs.json")
+        change_mode = "restart"
+      }
+
+      template {
+        destination = "local/provisioning/dashboards/alloy/nomad-workloads.json"
+        data        = file("./dashboards/Alloy/nomad-workloads.json")
+        change_mode = "restart"
+      }
+
+      template {
+        destination = "local/provisioning/dashboards/alloy/edge-auth.json"
+        data        = file("./dashboards/Alloy/edge-auth.json")
+        change_mode = "restart"
+      }
+
       resources {
-        cpu    = 500  # 500 MHz
+        cpu    = 500 # 500 MHz
         memory = 512 # 512 MB
       }
     }
