@@ -2,31 +2,18 @@
 
 ansible
 plex
-public-docker-01
-private-ytdl
 private-docker-01
+noamd
+nomad-01
+nomad-02
+nomad-03
+nomad-04
+consul
+vault
 
-# elastic-breachsearch-kibana-01
-# elastic-breachsearch-logstash
-# elastic-breachsearch-hot-01
-# elastic-breachsearch-hot-02
-# elastic-breachsearch-hot-03
 
-# [elastic_breachsearch_kibana]
-# elastic-breachsearch-kibana-01
-
-# [elastic_breachsearch_logstash]
-# elastic-breachsearch-logstash
-
-# [elastic_breachsearch]
-# elastic-breachsearch-hot-01
-# elastic-breachsearch-hot-02
-# elastic-breachsearch-hot-03
-
-ansible-01
 
 [docker_hosts]
-public-docker-01
 private-docker-01
 
 [nomad_servers]
@@ -37,8 +24,6 @@ nomad-01
 nomad-02
 nomad-03
 nomad-04
-nomad-dev
-
 
 [consul_servers]
 consul
@@ -52,7 +37,5 @@ nomad_clients
 consul_servers
 vault_servers
 
-
 [private]
-private-ytdl
 private-docker-01
