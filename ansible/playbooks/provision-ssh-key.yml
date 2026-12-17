@@ -4,7 +4,6 @@
 ---
 - hosts: 
     - ansible
-    - ansible-01
   become: true
   gather_facts: false
   vars:
