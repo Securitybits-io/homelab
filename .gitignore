@@ -13,24 +13,24 @@ provisioning/var
 .NOTES.md
 deployment/.vault_pass
 
-templates/credentials.auto.tfvars
-templates/terraform.tfstate.backup
-templates/terraform.tfstate
-templates/.terraform*
-templates/.terraform/*
+terraform/templates/credentials.auto.tfvars
+terraform/templates/terraform.tfstate.backup
+terraform/templates/terraform.tfstate
+terraform/templates/.terraform*
+terraform/templates/.terraform/*
 
-terraform/credentials.auto.tfvars
-terraform/terraform.tfstate.backup
-terraform/terraform.tfstate
-terraform/.terraform*
-terraform/.terraform/*
+terraform/infrastructure/credentials.auto.tfvars
+terraform/infrastructure/terraform.tfstate.backup
+terraform/infrastructure/terraform.tfstate
+terraform/infrastructure/.terraform*
+terraform/infrastructure/.terraform/*
 
-jobs/credentials.auto.tfvars
-jobs/terraform.tfstate.backup
-jobs/terraform.tfstate
-jobs/.terraform*
-jobs/.terraform/*
+nomad/credentials.auto.tfvars
+nomad/terraform.tfstate.backup
+nomad/terraform.tfstate
+nomad/.terraform*
+nomad/.terraform/*
 
-jobs/hashilab-dev/terraform-test/*
+nomad/hashilab-dev/terraform-test/*
 
 
