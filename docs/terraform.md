@@ -6,8 +6,8 @@ This repository has two Terraform roots with different ownership boundaries. Kee
 
 | Root | Workspace | Purpose |
 | --- | --- | --- |
-| `templates/` | Terraform Cloud workspace `templates` | Builds the Debian 13 image import, cloud-init snippet, and Proxmox template VM. |
-| `terraform/` | Terraform Cloud workspace `infrastructure` | Builds workload VMs and Namecheap DNS records. |
+| `terraform/templates/` | Terraform Cloud workspace `templates` | Builds the Debian 13 image import, cloud-init snippet, and Proxmox template VM. |
+| `terraform/infrastructure/` | Terraform Cloud workspace `infrastructure` | Builds workload VMs and Namecheap DNS records. |
 
 ## Environment Variables
 
@@ -32,7 +32,7 @@ Only set variables that are required by the root you are running.
 Use this when changing the Debian image, cloud-init template, or Proxmox VM template settings.
 
 ```bash
-cd templates
+cd terraform/templates
 terraform init
 terraform fmt -check -recursive
 terraform validate
@@ -52,7 +52,7 @@ The template must remain generic:
 Use this when changing workload VMs or DNS.
 
 ```bash
-cd terraform
+cd terraform/infrastructure
 terraform init
 terraform fmt -check -recursive
 terraform validate
@@ -97,12 +97,12 @@ Use additive migration. Do not replace state in place unless you have a delibera
 
 ## DNS Change Procedure
 
-`terraform/dns.tf` manages `securitybits.io` with Namecheap `mode = "OVERWRITE"`.
+`terraform/infrastructure/dns.tf` manages `securitybits.io` with Namecheap `mode = "OVERWRITE"`.
 
 Before changing DNS:
 
 1. Export or screenshot the current Namecheap records.
-2. Compare every live record with `terraform/dns.tf`.
+2. Compare every live record with `terraform/infrastructure/dns.tf`.
 3. Add any externally required record to Terraform before applying.
 4. Run `terraform plan` and inspect all DNS record changes.
 5. Apply only when the desired record set is complete.

@@ -53,7 +53,7 @@ ansible-playbook -i production nomad.yml --ask-vault-pass
 The Nomad playbook:
 
 - Applies common, CIS, SSH, Docker, Consul, Nomad, and Alloy roles.
-- Copies `../jobs` to `/opt/jobs` on Nomad servers.
+- Still references `../jobs` in its job-copy task. Job sources now live in `../nomad`; see the [deployment caveat](nomad.md#deploy-jobs-and-variables) before using the `jobs` tag.
 - Finds `host_vars/nomad/jobs-vars/*.nv.hcl`.
 - Copies those files to `/opt/jobs-vars`.
 - Runs `nomad var put -force` for each variable file.

@@ -27,6 +27,10 @@ Logos belong to their respective projects. The visual approach was inspired by
 
 ![Application brands](out/services-apps.png)
 
+## Folder structure caveat
+
+Job definitions now live in `nomad/hashilab-*`. The renderer in `build.py` still scans the old repository-level `jobs/` directory, and the SABnzbd source metadata in `inventory.yaml` still uses that prefix. Update those references before rebuilding; otherwise the renderer will omit the moved workloads. Existing images are retained snapshots.
+
 ## Build
 
 The default renderer needs Python 3, PyYAML, Pillow and DejaVu Sans regular/bold

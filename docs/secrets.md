@@ -9,7 +9,7 @@ Treat these as sensitive unless verified otherwise:
 - `ansible/vault.yml`
 - `ansible/host_vars/**/vault`
 - `ansible/host_vars/nomad/jobs-vars/*.nv.hcl`
-- `jobs/**/env.nv.hcl`
+- `nomad/**/env.nv.hcl`
 - Application config files that contain API keys, tokens, passwords, or real user data
 
 ## Current Deployment Flow
@@ -42,7 +42,7 @@ Useful local scans:
 
 ```bash
 rg -n "password|passwd|secret|token|api[_-]?key|client[_-]?secret|PRIVATE|BEGIN .*KEY" .
-rg -n "homelab-secrets|/opt/homelab-secrets|\.nv\.hcl" ansible jobs
+rg -n "homelab-secrets|/opt/homelab-secrets|\.nv\.hcl" ansible nomad
 git status --short
 ```
 

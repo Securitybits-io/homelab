@@ -5,7 +5,7 @@ This document collects common procedures that cross Terraform, Ansible, Nomad, a
 ## Standard Change Flow
 
 1. Check repository status.
-2. Identify the owner of the change: `templates/`, `terraform/`, `ansible/`, `jobs/`, or `apps/`.
+2. Identify the owner of the change: `terraform/templates/`, `terraform/infrastructure/`, `ansible/`, `nomad/`, or `apps/`.
 3. Run the narrowest validation available for that owner.
 4. Plan before applying infrastructure or scheduler changes.
 5. Apply to one host or one job first when possible.
@@ -24,14 +24,14 @@ If unrelated files are already modified, leave them alone unless they are part o
 ## Terraform Change Procedure
 
 ```bash
-cd templates
+cd terraform/templates
 terraform fmt -check -recursive
 terraform validate
 terraform plan
 ```
 
 ```bash
-cd ../terraform
+cd ../infrastructure
 terraform fmt -check -recursive
 terraform validate
 terraform plan
@@ -52,9 +52,9 @@ For first runs or risky changes, add `--limit <host>`.
 ## Nomad Job Change Procedure
 
 ```bash
-nomad job validate jobs/<path>/<job>.nomad.hcl
-nomad job plan jobs/<path>/<job>.nomad.hcl
-nomad job run jobs/<path>/<job>.nomad.hcl
+nomad job validate nomad/<path>/<job>.nomad.hcl
+nomad job plan nomad/<path>/<job>.nomad.hcl
+nomad job run nomad/<path>/<job>.nomad.hcl
 ```
 
 After running a job:
