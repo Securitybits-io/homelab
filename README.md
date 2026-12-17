@@ -4,21 +4,21 @@
 [![GitHub last commit](https://img.shields.io/github/last-commit/Securitybits-io/homelab?label=last%20commit)](https://github.com/Securitybits-io/homelab/commits/main)
 [![GitHub License](https://img.shields.io/github/license/Securitybits-io/homelab)](LICENSE)
 ![Terraform files](https://img.shields.io/badge/Terraform_files-14-7B42BC?logo=terraform&logoColor=white)
-![Nomad jobs](https://img.shields.io/badge/Nomad_jobs-39-00CA8E?logo=nomad&logoColor=white)
-![Ansible roles](https://img.shields.io/badge/Ansible_roles-16-EE0000?logo=ansible&logoColor=white)
+![Nomad jobs](https://img.shields.io/badge/Nomad_jobs-47-00CA8E?logo=nomad&logoColor=white)
+![Ansible roles](https://img.shields.io/badge/Ansible_roles-15-EE0000?logo=ansible&logoColor=white)
 
 Infrastructure as code and operational runbooks for the Securitybits homelab. The repository provisions Proxmox VMs with Terraform, configures hosts with Ansible, and runs services through HashiCorp Nomad.
 
 ## Current Status
 
-Last documentation refresh: 2026-08-19.
+Last documentation refresh: 2026-12-17.
 
 | Area | Status |
 | --- | --- |
-| Proxmox templates | `templates/` manages a Debian 13 Trixie cloud image, cloud-init snippet, and template VM through the BPG Proxmox provider. |
-| Workload VMs | `terraform/` manages infrastructure in Terraform Cloud. Hashistack VMs are on the Debian 13/BPG pattern; `ansible`, `plex`, and private VMs still use the older Telmate Ubuntu clone pattern. |
+| Proxmox templates | `terraform/templates/` manages a Debian 13 Trixie cloud image, cloud-init snippet, and template VM through the BPG Proxmox provider. |
+| Workload VMs | `terraform/infrastructure/` manages infrastructure in Terraform Cloud. Hashistack VMs are on the Debian 13/BPG pattern; `ansible`, `plex`, and private VMs still use the older Telmate Ubuntu clone pattern. |
 | Configuration | `ansible/` applies common hardening, SSH, Docker, Consul, Nomad, Vault, Alloy, SMB mounts, Plex, and supporting roles. |
-| Scheduling | `jobs/` contains active Nomad job specs split into apps, services, support, and development workloads. |
+| Scheduling | `nomad/` contains Nomad job specs split into apps, services, support, and development workloads. |
 | Secrets | Nomad variable files are deployed from Ansible host vars. Treat all `*.nv.hcl` and vault files as sensitive unless proven otherwise. |
 | Documentation | Operational procedures live in `docs/`, including Terraform lifecycle, provisioning, Nomad operations, secrets handling, architecture, and Plex migration. |
 
@@ -26,13 +26,13 @@ Last documentation refresh: 2026-08-19.
 
 | Metric | Count |
 | --- | ---: |
-| Files | 345 |
+| Files (non-ignored, from `rg --files`) | 356 |
 | Terraform files | 14 |
-| Active Nomad job files | 39 |
-| Ansible roles | 16 |
-| Ansible YAML files | 95 |
-| Nomad variable files | 15 |
-| Documentation files | 7 |
+| Nomad job spec files (`.nomad` / `.nomad.hcl`, including development) | 47 |
+| Ansible roles | 15 |
+| Ansible YAML files | 91 |
+| Nomad variable files (`*.nv.hcl`) | 44 |
+| Documentation files under `docs/` | 8 |
 
 ## Homelab Diagrams
 
@@ -47,15 +47,15 @@ Configuration snapshot from the pfSense backup and repository definitions. Dashe
 ```mermaid
 flowchart TD
   repo["Homelab repository"]
-  tf_templates["templates/ Terraform Cloud workspace: templates"]
-  tf_infra["terraform/ Terraform Cloud workspace: infrastructure"]
+  tf_templates["terraform/templates/ Terraform Cloud workspace: templates"]
+  tf_infra["terraform/infrastructure/ Terraform Cloud workspace: infrastructure"]
   proxmox["Proxmox cluster"]
   debian_template["Debian 13 Trixie VM template"]
   legacy_vms["Legacy Ubuntu clone VMs"]
   hashistack_vms["Debian Hashistack VMs"]
   ansible["Ansible control playbooks"]
   nomad["Nomad cluster"]
-  jobs["jobs/ Nomad specs"]
+  jobs["nomad/ Nomad specs"]
   vars["Nomad vars from ansible/host_vars/nomad/jobs-vars"]
   services["Apps, services, support jobs"]
   dns["Namecheap DNS"]
@@ -78,12 +78,14 @@ flowchart TD
 
 | Path | Purpose |
 | --- | --- |
-| `templates/` | Terraform root for base VM templates and cloud-init snippets. |
-| `terraform/` | Terraform root for workload VMs and DNS records. |
+| `terraform/templates/` | Terraform root for base VM templates and cloud-init snippets. |
+| `terraform/infrastructure/` | Terraform root for workload VMs and DNS records. |
 | `ansible/` | Inventory, playbooks, host vars, roles, and Nomad variable deployment. |
-| `jobs/` | Nomad job specifications and job-local env/volume files. |
-| `apps/` | Docker Compose and application config retained for app-specific workloads. |
+| `nomad/` | Nomad job specifications and job-local env/volume files. |
+| `apps/` | Remaining standalone application configuration (currently `stash/`). |
 | `docs/` | Architecture notes and operational procedures. |
+
+Terraform commands run inside either child root, not the `terraform/` parent. Nomad workload folders retain their `hashilab-*` names under `nomad/`.
 
 ## Documentation
 
@@ -102,7 +104,7 @@ flowchart TD
 Use the template root when changing the base image, template VM, or generic cloud-init snippet.
 
 ```bash
-cd templates
+cd terraform/templates
 terraform init
 terraform plan
 terraform apply
@@ -115,7 +117,7 @@ The template VM intentionally stays generic. Hostnames, service roles, storage m
 Use the workload root for Nomad, Consul, Vault, legacy VMs, and DNS.
 
 ```bash
-cd terraform
+cd terraform/infrastructure
 terraform init
 terraform plan
 terraform apply
@@ -138,12 +140,12 @@ cd ansible
 ansible-playbook -i production nomad.yml --ask-vault-pass
 ```
 
-The `nomad.yml` playbook configures servers and clients, copies `jobs/` to `/opt/jobs`, and pushes Nomad variable files with `nomad var put -force`.
+The `nomad.yml` playbook configures servers and clients and pushes Nomad variable files with `nomad var put -force`. Its job-copy task still references the removed `../jobs` source; see [Nomad deployment caveat](docs/nomad.md#deploy-jobs-and-variables) before using it.
 
 ## Safety Notes
 
 - Run `terraform plan` before any apply.
-- Keep `templates/` and `terraform/` state separate.
+- Keep `terraform/templates/` and `terraform/infrastructure/` state separate.
 - Do not move Terraform state between Telmate and BPG resource types without a deliberate migration plan.
 - Treat Namecheap `mode = "OVERWRITE"` as destructive to unmanaged DNS records.
 - Do not commit plaintext secrets. Rotate any credential that was committed before the repository is made public.
