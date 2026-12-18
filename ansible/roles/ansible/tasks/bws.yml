@@ -1,0 +1,34 @@
+---
+- name: Install BWS dependencies
+  ansible.builtin.apt:
+    name:
+      - unzip
+      - jq
+      - ca-certificates
+    state: present
+  become: true
+
+- name: Download BWS archive
+  ansible.builtin.get_url:
+    url: "{{ bws_release_url }}/{{ bws_archive }}"
+    dest: "/var/cache/{{ bws_archive }}"
+    checksum: "sha256:{{ bws_release_url }}/bws-sha256-checksums-{{ bws_version }}.txt"
+    mode: '0644'
+  become: true
+
+- name: Install BWS binary
+  ansible.builtin.unarchive:
+    src: "/var/cache/{{ bws_archive }}"
+    dest: /usr/local/bin/
+    remote_src: true
+    include:
+      - bws
+    owner: root
+    group: root
+    mode: '0755'
+  become: true
+
+- name: Verify BWS installation
+  ansible.builtin.command:
+    cmd: /usr/local/bin/bws --version
+  changed_when: false

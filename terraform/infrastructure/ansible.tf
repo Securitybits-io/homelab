@@ -1,48 +1,50 @@
-resource "proxmox_vm_qemu" "ansible" {
-    target_node = "pve-node-01"
-    name = "ansible"
-    desc = "Created with Terraform"
-    onboot = true 
-    clone = "Ubuntu-22.04-Template-32GB"
-    agent = 1
-    cores = 1
-    sockets = 1
-    cpu_type = "host"
-    memory = 2048
-    tags = "terraform,linux"
-    args = "-vnc localhost:99"
-    skip_ipv6 = true
+locals {
+  ansible = {
+    name        = "ansible"
+    cpu_cores   = 2
+    memory_mb   = 2048
+    disk_size   = 40
+    vlan_id     = 40
+    mac_address = "00:50:56:b9:1e:9d"
+    description = "Hashistack ansible Server"
+  }
+}
 
-    network {
-        id = 0
-        macaddr = "00:50:56:b9:1e:9d"
-        bridge = "vmbr0"
-        model  = "virtio"
-        tag = 40
-    }
+resource "proxmox_virtual_environment_vm" "ansible" {
+  provider    = bpg-proxmox
+  name        = local.ansible.name
+  description = local.ansible.description
+  node_name   = var.PVE_NODE
+  started     = true
+  tags        = [ "terraform","debian","hashistack" ]
 
-    disk {
-        backup = false
-        slot = "scsi0"
-        storage = "vm"
-        type = "disk"
-        size = "32G"
-        format = "raw"
-    }
+  clone {
+    vm_id = 9000
+  }
 
-    #os_type = "cloud-init"
-    connection {
-      type      = "ssh"
-      user      = var.SSH_USER
-      password  = var.SSH_PASS
-      host      = self.ssh_host
-      script_path = "/home/${var.SSH_USER}/provision_%RAND%.sh"
-    }
-    
-    provisioner "remote-exec" {
-      inline = [
-          "sudo hostnamectl set-hostname ${self.name}",
-          "sudo reboot"
-        ]
-    }
+  cpu {
+    cores = local.ansible.cpu_cores
+  }
+
+  memory {
+    dedicated = local.ansible.memory_mb
+  }
+
+  disk {
+    datastore_id = var.STORAGE_POOL
+    interface    = "scsi0"
+    size         = local.ansible.disk_size
+  }
+
+  agent {
+    enabled = true
+    timeout = "5m"
+  }
+
+  network_device {
+    bridge      = var.VM_BRIDGE
+    mac_address = local.ansible.mac_address
+    model       = "virtio"
+    vlan_id     = local.ansible.vlan_id
+  }
 }

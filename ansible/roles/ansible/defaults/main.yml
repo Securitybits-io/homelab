@@ -5,3 +5,9 @@ ansible_dependencies:
 - ssh
 - sshpass
 - git
+
+bws_version: "2.1.0"
+bws_arch: "x86_64"
+
+bws_release_url: "https://github.com/bitwarden/sdk-sm/releases/download/bws-v{{ bws_version }}"
+bws_archive: "bws-{{ bws_arch }}-unknown-linux-gnu-{{ bws_version }}.zip"

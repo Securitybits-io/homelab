@@ -3,3 +3,9 @@
 - import_tasks: ansible.yml
 - import_tasks: ansible_galaxy.yml
 - import_tasks: clone_homelab.yml
+
+- name: Install Bitwarden Secrets Manager
+  ansible.builtin.import_tasks: bws.yml
+
+- name: Configure Vault password retrieval
+  ansible.builtin.import_tasks: vault.yml
