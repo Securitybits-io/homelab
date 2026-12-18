@@ -1,8 +1,13 @@
 ---
 # tasks file for installing and configuring ansible
-- import_tasks: ansible.yml
-- import_tasks: ansible_galaxy.yml
-- import_tasks: clone_homelab.yml
+- name: Install Ansible
+  ansible.builtin.import_tasks: ansible.yml
+
+- name: Install Ansible Galaxy and packages
+  ansible.builtin.import_tasks: ansible_galaxy.yml
+
+- name: Clone and setup homelab repo
+  ansible.builtin.import_tasks: clone_homelab.yml
 
 - name: Install Bitwarden Secrets Manager
   ansible.builtin.import_tasks: bws.yml
