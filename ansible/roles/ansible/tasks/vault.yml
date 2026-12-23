@@ -1,9 +1,0 @@
----
-- name: Deploy vault password retrieval script
-  ansible.builtin.copy:
-    src: vault-password.sh
-    dest: /usr/local/bin/ansible-vault-password
-    owner: root
-    group: root
-    mode: '0750'
-  become: true
