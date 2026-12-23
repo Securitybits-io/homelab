@@ -18,13 +18,17 @@ job "weekly-maintenance" {
 
         args = ["-c", <<EOF
           echo "running weekly maintenance on $(hostname).home"
+          
           echo "cleaning up docker resources"
           docker system prune --all --force
           docker image prune --all --force
+
           echo "finished cleaning up docker resources"
           apt autoremove --purge -y
+
           echo "finished cleaning up outdated apt packages"
           journalctl --vacuum-time=7d 2>&1
+
           echo "finished purging old log data from journald"
           EOF
         ]
