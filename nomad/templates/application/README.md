@@ -40,7 +40,6 @@ nomad/
 └── templates/
     ├── application/
     └── template.nomad.hcl
-nomad
 ```
 
 Adapt the parent path to the established repository layout; this convention does not require relocating existing job categories. The reusable scaffold live at `nomad/templates/application/`.
@@ -81,7 +80,7 @@ Replace `application` with the actual Nomad job ID or application name as approp
 | --- | --- |
 | `<job-id>.nomad.hcl` | Native Nomad jobspec |
 | `<job-id>.vars.hcl` | HCL job input variable values |
-| `<application>.<purpose>.nv.json` | Native Nomad runtime variable specification |
+| `<application>.<purpose>.nv.hcl` | Native Nomad runtime variable specification |
 | `<purpose>.<extension>` in `config/` | Static configuration |
 | `<destination-filename>.ctmpl` | Consul Template source |
 | `<application>-<purpose>.volume.hcl` | Native Nomad volume specification |
@@ -109,17 +108,17 @@ Use a variable file only where it provides meaningful separation. Do not put cre
 
 ### Runtime variables: `variables/`
 
-Use native Nomad variable specifications in JSON format. Sensitive variable files must be whole-file encrypted with Ansible Vault; do not convert the native format into an Ansible-specific YAML structure.
+Use native Nomad variable specifications. Sensitive variable files must be whole-file encrypted with Ansible Vault; do not convert the native format into an Ansible-specific YAML structure.
 
 For example, the following illustrates the **decrypted** structure with dummy values, not an actual file to commit:
 
-```json
-{
-  "Namespace": "default",
-  "Path": "nomad/jobs/application",
-  "Items": {
-    "example_secret": "REPLACE_WITH_SECRET"
-  }
+```
+path = "path/to/variable"
+namespace = "default"
+
+items {
+  key1 = "value 1"
+  key2 = "value 2"
 }
 ```
 
@@ -128,7 +127,7 @@ Rules:
 - One file represents one unique Nomad namespace and variable path.
 - Split variables by purpose or lifecycle (e.g. application credentials, user database, runtime configuration).
 - Do not use multiple complete variable specifications for the same namespace and path: applying one can replace the items from the other.
-- Keep all deployable `*.nv.json` files Vault-encrypted by convention, including non-sensitive runtime configuration if stored in that format. This simplifies automated discovery and plaintext checks.
+- Keep all deployable secret `*.nv.hcl` files Vault-encrypted by convention. Non-sensitive runtime configuration if stored in that format can be un-encrypted.
 - Use `ansible-vault edit` to modify existing encrypted files. Do not leave decrypted copies in the repository.
 - The Ansible Vault password is fetched on demand from Bitwarden Secrets Manager using the existing shared retrieval mechanism. The `homelab-login` workflow provides authentication; the password and access token must not be stored in Git.
 - Use Nomad variable paths appropriate to the workload's job/group/task identity. Custom paths may require explicit ACL permissions; do not assume arbitrary subpaths receive automatic access.
