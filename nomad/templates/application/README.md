@@ -9,11 +9,9 @@ This document defines the preferred structure for individual Nomad applications 
 - Make each application reproducible from Git, Bitwarden Secrets Manager and the appropriate storage backups.
 - Support both manual deployment from a workstation and automated deployment from the Ansible management VM.
 - Retain native Nomad file formats wherever possible.
-- Keep plaintext credentials, secret values and persistent application data out of the public Git repository.
 
 ## Repository placement
-
-Applications live under the existing functional categories in the Nomad tree, for example:
+The [Homelab repository](https://github.com/Securitybits-io/homelab) already organizes Nomad workloads directly under `nomad/`. The following is the current structure on the `main` branch, with representative existing application directories (the list is not exhaustive):
 
 ```text
 nomad/
@@ -40,10 +38,12 @@ nomad/
 │   ├── telegraf/
 │   └── traefik/
 └── templates/
+    ├── application/
     └── template.nomad.hcl
+nomad
 ```
 
-Adapt the parent path to the established repository layout; this convention does not require relocating existing job categories. The reusable scaffold can live at `nomad/templates/application/`.
+Adapt the parent path to the established repository layout; this convention does not require relocating existing job categories. The reusable scaffold live at `nomad/templates/application/`.
 
 ## Standard application structure
 
