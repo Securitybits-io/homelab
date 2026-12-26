@@ -1,7 +1,8 @@
 # SABnzbd on Nomad
 
 Deploy using the Nomad binary. No custom Python, startup, or deployment scripts.
-Nomad renders sabnzbd.ini directly from Variables into the allocation's secrets
+Nomad loads `templates/sabnzbd.ini.ctmpl` at job submission and renders it from
+Variables into the allocation's secrets
 directory (0600, UID/GID 1000), mounted at /config/sabnzbd.ini. The image uses its
 standard LinuxServer entrypoint and s6 services with PUID=1000 and PGID=1000, just
 like Sonarr. There is no task user, command or entrypoint override. Initialization
@@ -11,7 +12,9 @@ block them. Standard image initialization also handles the shared /downloads mou
 
 ## Variables
 
-Push env.nv.hcl using the normal Nomad Variable workflow. Preserve the existing
+Push `variables/sabnzbd-env.nv.hcl` using the normal Nomad Variable workflow. It
+defines `IMAGE_TAG`, `SAB_HOSTNAME` and `EWEKA_CONNECTIONS` at
+`nomad/jobs/sabnzbd/env` in the default namespace. Preserve the existing
 nomad/jobs/sabnzbd/secrets variable and add these SAB-specific keys:
 
 - SAB_USER: web login username.
@@ -41,7 +44,7 @@ Its NAS root and guest mount options match Transmission; its Docker volume name 
 SAB-specific so an existing volume with different options cannot be reused accidentally.
 Sonarr/Radarr still see completed files at /downloads/complete. Confirm NAS directory
 casing and write permissions for UID/GID 1000. Only /config still requires CSI-NFS;
-verify its NFS export before registering config.volume.
+verify its NFS export before registering `volumes/sabnzbd-config.volume.hcl`.
 
 The old sabnzbd-incomplete CSI volume is no longer referenced. Its local declaration
 was removed, but any live registration and NAS data are untouched. Do not unregister
@@ -49,9 +52,10 @@ it while an old allocation still uses it.
 
 /config retains queue/history/logs/backups. The generated INI lives in the allocation,
 not on the NAS. Its file bind mount hides any existing NAS /config/sabnzbd.ini
-without deleting it. Any old access.json is unused. Keep configuration locking
-enabled for this managed file; enabling application configuration writes would
-require revisiting the bind mount because atomic file replacement can fail on it.
+without deleting it. Any old access.json is unused. The current template sets
+`config_lock = 0`; application configuration writes against this file bind mount
+may fail when SAB attempts an atomic replacement. Review this setting and test
+configuration changes before relying on them.
 NFS history database locking, permissions, durability and recovery need live tests.
 Hard mounts and single-node-writer claims do not fence disconnected clients. Keep
 one allocation, no canaries; confirm old processes have stopped before replacement.
@@ -66,23 +70,24 @@ Windows-compatible filename sanitizing (sanitize_safe=1) is enabled for SMB down
 ## Configuration changes
 
 The INI renders once per allocation, preventing conflicts with SAB's own config
-writes. UI settings are locked. After Variable changes, stop the job, wait for its
+writes from triggering template updates. After Variable changes, stop the job, wait for its
 allocation to exit, then submit again to get a new allocation and refreshed config.
 A task restart alone does not refresh a once-rendered template. Queue/history remain
 on CSI storage. Protect NAS backups, which may include credentials from SAB's INI.
 
 ## Deployment
 
-Set NOMAD_ADDR and any required NOMAD_TOKEN. From this directory:
+Set NOMAD_ADDR and any required NOMAD_TOKEN. Run from this directory so the
+jobspec can load `templates/sabnzbd.ini.ctmpl` at submission time:
 
 ```sh
-nomad var put @env.nv.hcl
+nomad var put @variables/sabnzbd-env.nv.hcl
 # Push the complete secret variable via your existing workflow; do not log secrets.
-nomad volume register config.volume
-nomad job validate compose.nomad.hcl
-nomad job plan compose.nomad.hcl
+nomad volume register volumes/sabnzbd-config.volume.hcl
+nomad job validate sabnzbd.nomad.hcl
+nomad job plan sabnzbd.nomad.hcl
 # Review the plan before submitting:
-nomad job run compose.nomad.hcl
+nomad job run sabnzbd.nomad.hcl
 ```
 
 The container startup and application paths are managed by the LinuxServer image.

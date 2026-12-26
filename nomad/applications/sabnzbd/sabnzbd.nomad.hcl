@@ -141,68 +141,7 @@ job "sabnzbd" {
         gid         = 1000
         change_mode = "noop"
         once        = true
-        data        = <<-EOF
-[misc]
-host = 0.0.0.0
-port = 8080
-auto_browser = 0
-inet_exposure = 5
-enable_https = 0
-config_lock = 0
-download_dir = /downloads/incomplete-newsnet
-complete_dir = /downloads/complete
-admin_dir = /config/admin
-log_dir = /config/logs
-backup_dir = /config/backups
-nzb_backup_dir = /config/nzb-backup
-download_free = 20G
-complete_free = 20G
-direct_unpack = 0
-pause_on_post_processing = 1
-cache_limit = 256M
-sanitize_safe = 1
-helpful_warnings = 0
-{{ with nomadVar "nomad/jobs/sabnzbd/env" }}
-host_whitelist = {{ .SAB_HOSTNAME }}, sabnzbd.service.consul, localhost
-{{ end }}
-{{ with nomadVar "nomad/jobs/sabnzbd/secrets" }}
-username = '''{{ .SAB_USER }}'''
-password = '''{{ .SAB_PASS }}'''
-api_key = '''{{ .SAB_API_KEY }}'''
-
-[servers]
-[[eweka]]
-displayname = Eweka
-host = news.eweka.nl
-port = 563
-username = '''{{ .EWEKA_USER }}'''
-password = '''{{ .EWEKA_PASS }}'''
-{{ end }}
-{{ with nomadVar "nomad/jobs/sabnzbd/env" }}
-connections = {{ .EWEKA_CONNECTIONS }}
-{{ end }}
-ssl = 1
-ssl_verify = 3
-enable = 1
-priority = 0
-
-[categories]
-[[*]]
-pp = 3
-script = None
-dir = ""
-priority = 0
-[[tv]]
-pp = 3
-script = None
-dir = tv
-priority = 0
-[[movies]]
-pp = 3
-script = None
-dir = movies
-priority = 0
-EOF
+        data        = file("templates/sabnzbd.ini.ctmpl")
       }
     }
   }
