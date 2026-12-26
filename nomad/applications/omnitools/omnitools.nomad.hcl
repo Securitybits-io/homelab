@@ -3,7 +3,7 @@ job "omnitools" {
   
   type = "service"
 
-  group "cyberchef" {
+  group "omnitools" {
     constraint {
       attribute = "${meta.node_roles}"
       value     = "web"
