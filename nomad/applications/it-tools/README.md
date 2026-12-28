@@ -5,7 +5,7 @@ Consul. Traefik routes HTTPS traffic to the dynamically assigned host port.
 
 ## Variables and storage
 
-`variables/it-tools-env.nv.hcl` defines `IMAGE_TAG` at
+`variables/it-tools.env.nv.hcl` defines `IMAGE_TAG` at
 `nomad/jobs/it-tools/env` in the default namespace. The task renders it into
 `local/.env` and uses it with the `corentinth/it-tools:` image prefix. The workload identity
 needs read access to that variable. Changes to the rendered environment trigger
@@ -19,7 +19,7 @@ when it is replaced; a jobspec rollback does not restore that data.
 Set `NOMAD_ADDR` and any required `NOMAD_TOKEN`, then run from this directory:
 
 ```sh
-nomad var put @variables/it-tools-env.nv.hcl
+nomad var put @variables/it-tools.env.nv.hcl
 nomad job validate it-tools.nomad.hcl
 nomad job plan it-tools.nomad.hcl
 # Review the plan before submitting:

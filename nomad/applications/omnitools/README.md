@@ -5,7 +5,7 @@ Consul. Traefik routes HTTPS traffic to the dynamically assigned host port.
 
 ## Variables and storage
 
-`variables/omnitools-env.nv.hcl` defines `IMAGE_TAG` at
+`variables/omnitools.env.nv.hcl` defines `IMAGE_TAG` at
 `nomad/jobs/omnitools/env` in the default namespace. The task renders it into
 `local/.env` and uses it with the `iib0011/omni-tools:` image prefix. The workload identity
 needs read access to that variable. Changes to the rendered environment trigger
@@ -21,7 +21,7 @@ when it is replaced; a jobspec rollback does not restore that data.
 Set `NOMAD_ADDR` and any required `NOMAD_TOKEN`, then run from this directory:
 
 ```sh
-nomad var put @variables/omnitools-env.nv.hcl
+nomad var put @variables/omnitools.env.nv.hcl
 nomad job validate omnitools.nomad.hcl
 nomad job plan omnitools.nomad.hcl
 # Review the plan before submitting:
